@@ -1,0 +1,243 @@
+{
+ "title": "Choose the visual world for Al-Ashram",
+ "question": "The roll assigned the Bootleg Merch Booth. Keep it, take an alternate, or re-roll.",
+ "options": [
+  {
+   "id": "assigned",
+   "kind": "assigned",
+   "label": "Bootleg Merch Booth",
+   "kicker": "THE ROLL",
+   "lineage": "Metal tour tees, tie-dye lot shirts, battle-vest patches",
+   "thesis": "The site is the merch table: one tee pinned to the wall, a price card, sizes tallied.",
+   "palette": [
+    "#0d0b0e",
+    "#e7c9f0",
+    "#6fc1ea",
+    "#5b3bc4",
+    "#e0412b",
+    "#f3efe8"
+   ],
+   "materials": [
+    "tie-dye cotton",
+    "cracked plastisol print",
+    "embroidered patch",
+    "photocopied flyer"
+   ],
+   "viewport": "Scroll dives into a screen-filling tie-dye; the dye parts onto a black booth wall where the tee hangs on a pin beside a hand-lettered price card and size row.",
+   "risk": "Turns costume if the metal cues get louder than the shirt.",
+   "raised": [
+    {
+     "from": "challenger-deco",
+     "raise": "Staged arrival: dye, wall, tag; each threshold tighter, no detours."
+    },
+    {
+     "from": "challenger-hue",
+     "raise": "One ink owns the chrome: logo red is the only colour outside the dye."
+    },
+    {
+     "from": "challenger-ikeda",
+     "raise": "The print layer is strictly black and white, like the tee's own ink."
+    },
+    {
+     "from": "challenger-flap",
+     "raise": "Size, stock and drop status sit in fixed cells that change in place."
+    },
+    {
+     "from": "challenger-glaze",
+     "raise": "Gravity reads the page: the dye runs downward into the shop."
+    },
+    {
+     "from": "challenger-daylight",
+     "raise": "One continuous sheet top to bottom, never a stack of boxed cards."
+    }
+   ],
+   "comp": ".impeccable/mocks/decision/assigned.png"
+  },
+  {
+   "id": "model-pick",
+   "kind": "pick",
+   "label": "Tatreez Sampler",
+   "kicker": "IMPECCABLE\u2019S PICK",
+   "lineage": "Palestinian cross-stitch samplers and the Shepherd (Rai) chart",
+   "thesis": "The page is a stitched panel: the Shepherd sews himself in as you scroll, on dyed linen.",
+   "palette": [
+    "#17120e",
+    "#f3e7ce",
+    "#E63A1E",
+    "#1E4FD6",
+    "#3B3228",
+    "#3E7D3A"
+   ],
+   "materials": [
+    "dark linen",
+    "cotton thread",
+    "dyed cloth"
+   ],
+   "viewport": "Dyed linen fills the screen; the Shepherd stitches in large at centre, then the cloth folds back to the tee and its buy panel.",
+   "risk": "Closest to your tatreez site, so it's familiar, and the cloth can upstage the shirt.",
+   "comp": ".impeccable/mocks/decision/model-pick.png"
+  },
+  {
+   "id": "challenger-deco",
+   "kind": "challenger",
+   "catalogId": "design-canon-deco-cinema-lobby",
+   "label": "Deco Cinema Lobby",
+   "verdict": "declined",
+   "lineage": "Art Deco premiere lobbies",
+   "thesis": "Each drop announced on a brass marquee.",
+   "palette": [
+    "#14110d",
+    "#c9a45a",
+    "#8e1b22"
+   ],
+   "materials": [
+    "lacquer",
+    "brass"
+   ],
+   "viewport": "A sunburst marquee reading Drop 01.",
+   "risk": "Glamour reads borrowed, not the label's own.",
+   "case": "Fuses poorly: deco glamour says nothing about this label.",
+   "kept": "Staged arrival thresholds, each tighter than the last.",
+   "hero": "https://impeccable.style/worlds/cards/design-canon-deco-cinema-lobby-hero.webp"
+  },
+  {
+   "id": "challenger-hue",
+   "kind": "challenger",
+   "catalogId": "brand-identity-canon-single-hue-doll-program",
+   "label": "Single-Hue Program",
+   "verdict": "declined",
+   "lineage": "One-colour toy brand programs",
+   "thesis": "One owned colour floods every surface.",
+   "palette": [
+    "#e0412b",
+    "#ffffff"
+   ],
+   "materials": [
+    "gloss print"
+   ],
+   "viewport": "Full-bleed red with the tee in white.",
+   "risk": "Fights the tie-dye you asked to keep.",
+   "case": "Clear product focus, but the ground would erase the dye.",
+   "kept": "Total commitment to one ink for chrome.",
+   "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-single-hue-doll-program-hero.webp"
+  },
+  {
+   "id": "challenger-ikeda",
+   "kind": "challenger",
+   "catalogId": "ikeda-datamatics",
+   "label": "Datamatics Field",
+   "verdict": "declined",
+   "lineage": "Black-and-white data art",
+   "thesis": "The drop as a strobing barcode field.",
+   "palette": [
+    "#000000",
+    "#ffffff"
+   ],
+   "materials": [
+    "hairline bars",
+    "mono numerals"
+   ],
+   "viewport": "Barcode wall with the tee cut out of it.",
+   "risk": "Cold; no tie, no thread, no hand.",
+   "case": "Fuses poorly: no hand, no cloth, no Palestine.",
+   "kept": "Pure black/white discipline for the print layer.",
+   "hero": "https://impeccable.style/worlds/cards/ikeda-datamatics-hero.webp"
+  },
+  {
+   "id": "challenger-flap",
+   "kind": "challenger",
+   "catalogId": "signals-instruments-split-flap-concourse",
+   "label": "Split-Flap Board",
+   "verdict": "declined",
+   "lineage": "Rail departure boards",
+   "thesis": "Drops listed like departures.",
+   "palette": [
+    "#111111",
+    "#f2f2f2",
+    "#f0a020"
+   ],
+   "materials": [
+    "matte flaps",
+    "steel"
+   ],
+   "viewport": "A board row: Drop 01, now boarding.",
+   "risk": "Novelty; one product barely fills a board.",
+   "case": "One product can't carry a whole board.",
+   "kept": "Fixed cells that change in place.",
+   "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp"
+  },
+  {
+   "id": "challenger-glaze",
+   "kind": "challenger",
+   "catalogId": "clay-ceramics-fracture-glaze-river-shelf",
+   "label": "Glaze River Shelf",
+   "verdict": "declined",
+   "lineage": "Kiln glaze tests",
+   "thesis": "Colour that runs and pools by gravity.",
+   "palette": [
+    "#efeee9",
+    "#1f47b8"
+   ],
+   "materials": [
+    "glaze",
+    "kiln shelf"
+   ],
+   "viewport": "Cobalt runs down a white shelf.",
+   "risk": "Ceramics, not cloth.",
+   "case": "Fuses poorly: wrong material for a tee.",
+   "kept": "Gravity as reading order: the dye runs down into the shop.",
+   "hero": "https://impeccable.style/worlds/cards/clay-ceramics-fracture-glaze-river-shelf-hero.webp"
+  },
+  {
+   "id": "challenger-daylight",
+   "kind": "challenger",
+   "catalogId": "architecture-inhabitable-space-daylight-section",
+   "label": "Daylight Section",
+   "verdict": "declined",
+   "lineage": "Architectural sun-path sections",
+   "thesis": "A beam of light moves across one long section.",
+   "palette": [
+    "#f1eee6",
+    "#2a2a2a",
+    "#e8b84a"
+   ],
+   "materials": [
+    "limewash",
+    "poche"
+   ],
+   "viewport": "A sunlit section with the tee on a wall.",
+   "risk": "Calm and architectural; no street energy.",
+   "case": "Fuses poorly: no link to the label or the street.",
+   "kept": "One continuous section, never boxed cards.",
+   "hero": "https://impeccable.style/worlds/cards/architecture-inhabitable-space-daylight-section-hero.webp"
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "buildPath": {
+  "value": "code"
+ },
+ "canon": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The category standard",
+  "thesis": "A clean streetwear drop page: big product shot, sticky buy panel.",
+  "palette": [
+   "#ffffff",
+   "#111111",
+   "#e0412b"
+  ],
+  "materials": [
+   "clean grid",
+   "product renders"
+  ],
+  "viewport": "The tee large on white, name, price, sizes and buy beside it.",
+  "risk": "Indistinguishable from every other drop store by design.",
+  "comp": ".impeccable/mocks/decision/canon.png"
+ },
+ "steer": true
+}

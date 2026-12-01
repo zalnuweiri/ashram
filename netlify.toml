@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# /drop-03 is the tee's own page: the same app, opened straight on the product
+[[redirects]]
+  from = "/drop-03"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/shop"
+  to = "/drop-03"
+  status = 301

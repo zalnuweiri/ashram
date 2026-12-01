@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Al-Ashram</title>
+  <meta name="description" content="Al-Ashram. Drop 03: screen printed tee. All proceeds go directly to a family in Gaza." />
+  <meta name="theme-color" content="#171714" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#shop">Skip to the shirt</a>
+
+  <!-- Persistent WebGL stage: one star, choreographed by scroll -->
+  <div class="stage" aria-hidden="true">
+    <div class="stage-glow"></div>
+    <canvas class="stage-canvas"></canvas>
+    <div class="stage-fallback" data-fallback></div>
+  </div>
+
+  <div class="intro" aria-hidden="true">
+    <span class="intro-count">00</span>
+    <span class="intro-label">Stitching</span>
+  </div>
+
+  <header class="bar" data-bar>
+    <a class="bar-logo" href="#top" aria-label="Al-Ashram, back to top">
+      <img src="/brand/globe-star.webp" alt="" width="241" height="240" />
+    </a>
+    <button class="bag" type="button" aria-label="Bag, 0 items" data-bag>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>Bag</span>
+      <span class="bag-count" data-bag-count>0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO: the wordmark, then the star comes apart ring by ring and the camera dives into its centre -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <h1 id="hero-title" class="sr-only">Al-Ashram</h1>
+        <div class="hero-lockup" aria-hidden="true">
+          <img class="hero-word" src="/brand/wordmark-ivory.svg" alt="" width="293" height="126" />
+        </div>
+
+        <p class="hero-lede"><em>Drop 03</em> The tee. Front and back print, S to 2XL.</p>
+
+        <div class="hero-meta">
+          <button class="unpick" type="button" aria-pressed="false">
+            <i aria-hidden="true"></i><span>Unpick the star</span>
+          </button>
+          <a class="scroll-cue" href="#shop"><span>Scroll</span><i aria-hidden="true"></i></a>
+        </div>
+
+        <div class="callouts" aria-hidden="true">
+          <div class="callout" data-anchor="top"><b></b><s></s><span><em>01</em>Family fundraiser</span></div>
+          <div class="callout" data-anchor="core"><b></b><s></s><span><em>02</em>100% of proceeds go directly to family in Gaza</span></div>
+        </div>
+        <p class="sr-only">Family fundraiser. 100% of proceeds go directly to family in Gaza.</p>
+
+        <div class="hero-flood">
+          <img src="/archive/photo.jpg" alt="Archival photograph: a group of men and boys in front of a whitewashed wall hung with hand-painted posters of Al-Aqsa and a map of Palestine." width="898" height="590" loading="eager" />
+        </div>
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- The shop: archive ivory, flooded in from the centre of the star -->
+    <section class="shop" id="shop" aria-labelledby="product-name">
+      <div class="view">
+        <div class="tee" data-tee>
+          <div class="tee-inner" data-tee-inner>
+            <img class="tee-face tee-front" src="/products/shirt-front.webp" alt="White oversized tee, front: small black-and-white portrait print on the chest" width="630" height="735" draggable="false" />
+            <img class="tee-face tee-back" src="/products/shirt-back.webp" alt="White oversized tee, back: illustration of a woman in a keffiyeh holding a portrait" width="630" height="735" draggable="false" />
+          </div>
+        </div>
+        <div class="sides" role="group" aria-label="Show side">
+          <button type="button" aria-pressed="true" data-side="front">Front</button>
+          <button type="button" aria-pressed="false" data-side="back">Back</button>
+        </div>
+      </div>
+
+      <div class="info">
+        <h2 class="name" id="product-name" data-product-name></h2>
+        <div class="price-row">
+          <p class="price"><span class="sr-only">Price: </span><span data-product-price></span></p>
+          <p class="incl"><strong>Shipping included</strong></p>
+          <p class="drop" data-product-drop>Drop 03</p>
+        </div>
+        <p class="blurb" data-product-blurb></p>
+        <div class="preorder" data-preorder></div>
+
+        <fieldset class="sizes">
+          <legend>
+            <span>Size</span>
+            <span class="size-status" data-size-label aria-live="polite">Pick one</span>
+          </legend>
+          <div class="cells" data-sizes></div>
+        </fieldset>
+
+        <button class="add" type="button" data-add>
+          <span>Add to bag</span>
+          <span data-add-price></span>
+        </button>
+
+        <ul class="specs" data-product-specs></ul>
+
+        <details class="intl" id="intl" data-intl>
+          <summary>Shipping outside the US?</summary>
+          <p class="intl-lede">Checkout ships to US addresses. Tell us where you are and what you'd like, and we'll email you about shipping.</p>
+          <form class="intl-form" name="international" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-intl-form>
+            <input type="hidden" name="form-name" value="international" />
+            <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <label><span>Name</span><input name="name" autocomplete="name" required /></label>
+            <label><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+            <label><span>Country</span><input name="country" autocomplete="country-name" required /></label>
+            <label><span>What you'd like</span><textarea name="message" rows="3" placeholder="e.g. two tees, sizes M and L" required></textarea></label>
+            <button class="intl-send" type="submit">Send</button>
+            <p class="intl-status" role="status" data-intl-status></p>
+          </form>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="/brand/wordmark-ivory.svg" alt="Al-Ashram" width="293" height="126" />
+    <nav class="foot-nav" aria-label="Drops">
+      <a href="/drop-03">Drop 03 · Tee</a>
+      <a href="/drop-04/">Drop 04 · Hats</a>
+    </nav>
+    <p>© <span data-year></span> Al-Ashram</p>
+  </footer>
+
+  <dialog class="sheet" aria-labelledby="sheet-title" data-sheet>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Your bag</h2>
+      <button class="sheet-close" type="button" aria-label="Close bag" data-sheet-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <ul class="lines" data-lines></ul>
+    <div class="sheet-empty" data-empty>
+      <p>Your bag is empty.</p>
+      <a href="#shop" data-sheet-close>Pick a size</a>
+    </div>
+    <div class="sheet-foot" data-foot>
+      <p class="subtotal"><span>Subtotal</span><span data-subtotal></span></p>
+      <p class="sheet-note"><strong>Shipping included</strong> within the US. Outside the US? <a href="#intl" data-sheet-close>Ask us</a>. Payment is handled securely by Stripe.</p>
+      <p class="sheet-error" role="alert" data-checkout-error></p>
+      <button class="add checkout" type="button" data-checkout>
+        <span data-checkout-label>Checkout</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

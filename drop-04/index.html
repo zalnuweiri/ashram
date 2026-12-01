@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Drop 04: Hats · Al-Ashram</title>
+  <meta name="description" content="Al-Ashram Drop 04: hats, coming soon. All proceeds go directly to a family in Gaza." />
+  <meta name="theme-color" content="#171714" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+</head>
+<body class="drop-page">
+  <header class="bar on-light">
+    <a class="bar-logo" href="/" aria-label="Al-Ashram home">
+      <img src="/brand/globe-star.webp" alt="" width="241" height="240" />
+    </a>
+    <a class="bag bag-link" href="/drop-03">Shop Drop 03</a>
+  </header>
+
+  <main>
+    <section class="shop" aria-labelledby="product-name">
+      <div class="view">
+        <div class="hat-art" data-star aria-hidden="true"></div>
+      </div>
+
+      <div class="info">
+        <div class="price-row">
+          <p class="drop" data-drop>Drop 04</p>
+          <p class="soon" data-status>Coming soon</p>
+        </div>
+        <h1 class="name" id="product-name" data-name>Al-Ashram Hats</h1>
+        <p class="blurb" data-blurb></p>
+
+        <form class="intl-form notify" name="drop-04-notify" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-notify-form>
+          <input type="hidden" name="form-name" value="drop-04-notify" />
+          <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <label><span>Get an email when the hats drop</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required /></label>
+          <button class="intl-send" type="submit">Notify me</button>
+          <p class="intl-status" role="status" data-notify-status></p>
+        </form>
+
+        <p class="also">Meanwhile, <a href="/drop-03">Drop 03, the tee</a>, is on pre-order now.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="/brand/wordmark-ivory.svg" alt="Al-Ashram" width="293" height="126" />
+    <nav class="foot-nav" aria-label="Drops">
+      <a href="/drop-03">Drop 03 · Tee</a>
+      <a href="/drop-04/" aria-current="page">Drop 04 · Hats</a>
+    </nav>
+    <p>© <span data-year></span> Al-Ashram</p>
+  </footer>
+
+  <script type="module" src="/src/drop-04.js"></script>
+</body>
+</html>
