@@ -1,4 +1,31 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
+import { SHARE, shareTags } from './src/share.js';
+
+// Link previews: swap each page's <!-- share:<page> --> marker for its tags from
+// src/share.js. Then write dist/drop-03.html: the same shop page with the tee's
+// own preview, which every host serves at /drop-03.
+function sharePreviews() {
+  const block = (page) => `<!--share-->\n  ${shareTags(SHARE[page])}\n  <!--/share-->`;
+  let outDir;
+  return {
+    name: 'al-ashram-share',
+    configResolved(c) { outDir = resolve(c.root, c.build.outDir); },
+    transformIndexHtml: (html) =>
+      html.replace(/<!-- share:(\w+)[^>]*-->/, (_, page) => {
+        if (!SHARE[page]) throw new Error(`src/share.js has no "${page}" entry`);
+        return block(page);
+      }),
+    async closeBundle() {
+      const home = await readFile(resolve(outDir, 'index.html'), 'utf8').catch(() => null);
+      if (!home) return; // dev server, nothing built
+      const product = home.replace(/<!--share-->[\s\S]*?<!--\/share-->/, block('drop03'));
+      if (product === home) throw new Error('index.html is missing its share marker');
+      await writeFile(resolve(outDir, 'drop-03.html'), product);
+    },
+  };
+}
 
 // In development, serve the shared API (server/routes.js) at /api/* so the whole
 // flow works with `npm run dev`. Settings come from .env (not VITE_-prefixed, so
@@ -35,7 +62,7 @@ function devApi(env) {
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env };
   return {
-    plugins: [devApi(env)],
+    plugins: [devApi(env), sharePreviews()],
     // two pages: the shop (also served at /drop-03) and the Drop 04 hats page
     build: { rollupOptions: { input: { main: 'index.html', drop04: 'drop-04/index.html' } } },
   };

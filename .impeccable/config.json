@@ -1,3 +1,18 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:02:18.495Z",
+        "reason": "Main heading is the wordmark image (detector can't measure it); product name is 32–50px vs 16px body, 2–3x"
+      }
+    ]
+  }
 }

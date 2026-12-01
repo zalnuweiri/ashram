@@ -1,5 +1,4 @@
 # Read by both Cloudflare Pages and Netlify.
-# /drop-03 is the tee's own page: the same app, opened straight on the product.
-/drop-03   /   200
-/drop-03/  /   200
+# /drop-03 is served from dist/drop-03.html (built by vite.config.js), the shop
+# page with the tee's own link preview.
 /shop      /drop-03   301
