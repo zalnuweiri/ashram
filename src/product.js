@@ -25,7 +25,7 @@ export const PRODUCT = {
   // marks a size sold out by itself. Change a number here only when you get
   // more stock, then redeploy.
   sizes: [
-    { label: 'S', stock: 10y },
+    { label: 'S', stock: 10 },
     { label: 'M', stock: 15 },
     { label: 'L', stock: 20 },
     { label: 'XL', stock: 17 },
