@@ -58,11 +58,15 @@ a { color: inherit; }
   transition: transform .7s var(--ease), opacity .6s var(--ease);
 }
 .bar > * { pointer-events: auto; }
-.bar.is-hidden { transform: translateY(-110%); }
-.is-loading .bar { opacity: 0; transform: translateY(-20px); }
 .bar-logo { display: block; width: 56px; height: 56px; transition: transform .5s var(--ease); }
 .bar-logo img { width: 100%; height: 100%; }
 .bar-logo:hover { transform: rotate(-8deg) scale(1.04); }
+.bar-start { display: flex; align-items: center; gap: 12px; }
+.bar-home { text-decoration: none; padding: 0 16px 0 9px; gap: 4px; transition: background-color .25s var(--ease); }
+.bar-home[hidden] { display: none; }
+.bar-home:hover { background: var(--lime); }
+.bar-home svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.bar-home:hover svg { transform: translateX(-2px); }
 .bag {
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 14px 0 12px;

@@ -1,0 +1,5 @@
+# Read by both Cloudflare Pages and Netlify.
+# /drop-03 is the tee's own page: the same app, opened straight on the product.
+/drop-03   /   200
+/drop-03/  /   200
+/shop      /drop-03   301

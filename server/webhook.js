@@ -3,16 +3,16 @@
 // it emails you a stock report. Stock itself is enforced at checkout, so this
 // is a heads-up for reordering, not the thing that prevents overselling.
 //
-// Environment variables (Netlify → Site configuration → Environment variables):
+// Settings (env):
 //   STRIPE_SECRET_KEY       already set for checkout
-//   STRIPE_WEBHOOK_SECRET   whsec_… shown when you add this endpoint in Stripe → Developers → Webhooks
-//   RESEND_API_KEY          re_… from resend.com (free plan is plenty)
+//   STRIPE_WEBHOOK_SECRET   whsec_… shown on this endpoint in Stripe → Developers → Webhooks
+//   RESEND_API_KEY          re_… from resend.com
 //   ALERT_EMAIL             where alerts go. With Resend's default sender this must be
 //                           the email you signed up to Resend with.
 //   ALERT_FROM              optional. Defaults to Resend's test sender until you verify a domain.
-import Stripe from 'stripe';
-import { PRODUCT, STOCK_ALERTS } from '../../src/product.js';
-import { sizeCounts, stockLevels } from '../lib/stock.mjs';
+import { PRODUCT, STOCK_ALERTS } from '../src/product.js';
+import { sizeCounts, stockLevels } from './stock-levels.js';
+import { onlyMethod, sendEmail, stripeClient, webCrypto } from './util.js';
 
 const ok = () => new Response('ok');
 
@@ -52,32 +52,19 @@ function report(order, levels) {
   return [`This order: ${orderLine}`, '', 'Stock now:', ...rows, '', 'Orders and shipping addresses are in Stripe → Payments.'].join('\n');
 }
 
-async function sendEmail(subject, text) {
-  const { RESEND_API_KEY: key, ALERT_EMAIL: to, ALERT_FROM: from = 'Al-Ashram shop <onboarding@resend.dev>' } = process.env;
-  if (!key || !to) {
-    console.warn('[webhook] alert not emailed (RESEND_API_KEY / ALERT_EMAIL not set):', subject);
-    return;
-  }
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: to.split(',').map((s) => s.trim()), subject, text }),
-  });
-  if (!res.ok) console.error('[webhook] email failed:', res.status, await res.text());
-}
-
-export default async function handler(req) {
-  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
-  const { STRIPE_SECRET_KEY: key, STRIPE_WEBHOOK_SECRET: secret } = process.env;
+export async function webhook(req, env) {
+  const bad = onlyMethod(req, 'POST');
+  if (bad) return bad;
+  const { STRIPE_SECRET_KEY: key, STRIPE_WEBHOOK_SECRET: secret } = env;
   if (!key || !secret) {
     console.error('[webhook] STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET not set');
     return new Response('Not configured', { status: 503 });
   }
 
-  const stripe = new Stripe(key);
+  const stripe = stripeClient(key);
   let event;
   try {
-    event = await stripe.webhooks.constructEventAsync(await req.text(), req.headers.get('stripe-signature'), secret);
+    event = await stripe.webhooks.constructEventAsync(await req.text(), req.headers.get('stripe-signature'), secret, undefined, webCrypto);
   } catch (e) {
     console.warn('[webhook] bad signature:', e?.message);
     return new Response('Bad signature', { status: 400 });
@@ -94,12 +81,10 @@ export default async function handler(req) {
   try {
     const levels = await stockLevels(stripe);
     const alerts = stockAlerts(order, levels);
-    if (alerts.length) await sendEmail(`Al-Ashram stock: ${alerts[0]}`, [...alerts, '', report(order, levels)].join('\n'));
+    if (alerts.length) await sendEmail(env, { subject: `Al-Ashram stock: ${alerts[0]}`, text: [...alerts, '', report(order, levels)].join('\n') });
   } catch (e) {
     console.error('[webhook]', e?.type, e?.message);
     return new Response('Retry', { status: 500 }); // Stripe will retry
   }
   return ok();
 }
-
-export const config = { path: '/api/stripe-webhook' };

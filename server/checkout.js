@@ -5,27 +5,23 @@
 // change what they pay by editing the request.
 //
 // Stock: before opening a checkout it counts what's sold and held in Stripe
-// (netlify/lib/stock.mjs) and refuses anything past the numbers in product.js.
+// (stock-levels.js) and refuses anything past the numbers in product.js.
 // The checkout then holds those shirts until it's paid or expires (31 min).
 // POST { cancel: "cs_…" } releases a hold early when the shopper backs out of
 // paying. It only ever touches an unpaid, still-open checkout: a paid order
 // can't be cancelled or refunded from the site, only by you in Stripe.
 //
-// Environment variables (Netlify → Site configuration → Environment variables,
-// or .env for local dev; never commit them):
+// Settings (env):
 //   STRIPE_SECRET_KEY        required. sk_test_… while testing, sk_live_… to go live.
 //   STRIPE_SHIP_COUNTRIES    optional. Comma-separated ISO codes, e.g. "US,CA,GB". Default "US".
 //   STRIPE_SHIPPING_RATES    optional. Comma-separated Shipping Rate ids (shr_…) made in the
 //                            Stripe Dashboard. Without it, checkout shows "Shipping included" at $0.
-import Stripe from 'stripe';
-import { PRODUCT } from '../../src/product.js';
-import { DROP, HOLD_SECONDS, sizeMetadata, stockLevels } from '../lib/stock.mjs';
+import { PRODUCT } from '../src/product.js';
+import { DROP, HOLD_SECONDS, sizeMetadata, stockLevels } from './stock-levels.js';
+import { json, list, onlyMethod, stripeClient } from './util.js';
 
 const MAX_PER_SIZE = 10;
 const MAX_TOTAL = 20;
-
-const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 /** Turn whatever the browser sent into clean { size, qty } lines, or throw. */
 export function cleanItems(raw) {
@@ -45,12 +41,11 @@ export function cleanItems(raw) {
   return lines;
 }
 
-const list = (v, fallback = []) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : fallback);
+export async function checkout(req, env) {
+  const bad = onlyMethod(req, 'POST');
+  if (bad) return bad;
 
-export default async function handler(req) {
-  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
-
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = env.STRIPE_SECRET_KEY;
   if (!key) {
     console.error('[checkout] STRIPE_SECRET_KEY is not set');
     return json({ error: 'Checkout is not set up yet.' }, 503);
@@ -62,7 +57,7 @@ export default async function handler(req) {
   } catch {
     return json({ error: 'Bad request.' }, 400);
   }
-  const stripe = new Stripe(key);
+  const stripe = stripeClient(key);
 
   // Shopper came back without paying: release the shirts that checkout was holding
   if (typeof body?.cancel === 'string' && /^cs_[A-Za-z0-9_]+$/.test(body.cancel)) {
@@ -101,7 +96,8 @@ export default async function handler(req) {
   // JPG, square: the format Stripe Checkout displays most reliably
   const image = origin.startsWith('https://') ? [`${origin}/products/shirt-thumb.jpg`] : undefined;
   const summary = lines.map((l) => `${l.size}×${l.qty}`).join(', ');
-  const shippingRates = list(process.env.STRIPE_SHIPPING_RATES);
+  const shippingRates = list(env.STRIPE_SHIPPING_RATES);
+  const currency = PRODUCT.currency.toLowerCase();
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -110,7 +106,7 @@ export default async function handler(req) {
       line_items: lines.map(({ size, qty }) => ({
         quantity: qty,
         price_data: {
-          currency: PRODUCT.currency.toLowerCase(),
+          currency,
           unit_amount: Math.round(PRODUCT.price * 100),
           product_data: {
             name: PRODUCT.name,
@@ -120,12 +116,12 @@ export default async function handler(req) {
           },
         },
       })),
-      shipping_address_collection: { allowed_countries: list(process.env.STRIPE_SHIP_COUNTRIES, ['US']) },
+      shipping_address_collection: { allowed_countries: list(env.STRIPE_SHIP_COUNTRIES, ['US']) },
       // Shipping is included in the price: show it on Stripe's page as a $0 line,
       // unless you've set your own Shipping Rates in STRIPE_SHIPPING_RATES.
       shipping_options: shippingRates.length
         ? shippingRates.map((id) => ({ shipping_rate: id }))
-        : [{ shipping_rate_data: { type: 'fixed_amount', display_name: 'Shipping included', fixed_amount: { amount: 0, currency: PRODUCT.currency.toLowerCase() } } }],
+        : [{ shipping_rate_data: { type: 'fixed_amount', display_name: 'Shipping included', fixed_amount: { amount: 0, currency } } }],
       metadata: { drop: DROP, items: summary, ...sizeMetadata(lines) },
       expires_at: Math.floor(Date.now() / 1000) + HOLD_SECONDS,
       payment_intent_data: { metadata: { items: summary } },
@@ -138,5 +134,3 @@ export default async function handler(req) {
     return json({ error: 'Checkout could not open. Please try again.' }, 502);
   }
 }
-
-export const config = { path: '/api/checkout' };

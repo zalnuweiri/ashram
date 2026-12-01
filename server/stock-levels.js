@@ -9,7 +9,7 @@
 //
 // Each checkout we create records its sizes in metadata (qty_S, qty_M, …).
 // Orders placed before that existed are read from the older "items" summary.
-import { PRODUCT } from '../../src/product.js';
+import { PRODUCT } from '../src/product.js';
 
 export const DROP = 'drop-01';
 export const HOLD_SECONDS = 31 * 60; // Stripe's minimum checkout lifetime is 30 min

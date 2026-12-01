@@ -34,6 +34,7 @@ if (productOnly) {
   document.title = `${PRODUCT.drop}: ${PRODUCT.name} · Al-Ashram`;
   $('.bar-logo').setAttribute('href', '/');
   $('.bar-logo').setAttribute('aria-label', 'Al-Ashram home');
+  $('[data-home]').hidden = false;
   if (location.pathname !== '/drop-03') history.replaceState(null, '', '/drop-03' + location.search);
 }
 
@@ -105,8 +106,6 @@ addEventListener('click', (e) => {
 });
 
 /* ---------------- per-frame choreography ---------------- */
-let lastY = scrollY;
-let headerHidden = false;
 
 function frame(time, deltaMs) {
   const dt = Math.min(0.05, (deltaMs || 16) / 1000);
@@ -125,14 +124,9 @@ function frame(time, deltaMs) {
   star?.setPointerEnabled(heroInteractive || !heroVisible);
   if (!heroInteractive && star?.pulseOn) togglePulse(false);
 
-  // Header: light over the ivory, hides going down, returns going up
+  // Header (logo + bag) stays on screen the whole time; it only turns light over the ivory
   const sr = shop.getBoundingClientRect();
   header.classList.toggle('on-light', sr.top <= 40 || (flood > 0.6 && heroVisible));
-  const y = scrollY;
-  const goingDown = y > lastY + 2, goingUp = y < lastY - 2;
-  if (goingDown && y > 160 && !headerHidden) { headerHidden = true; header.classList.add('is-hidden'); }
-  if ((goingUp || y < 160) && headerHidden) { headerHidden = false; header.classList.remove('is-hidden'); }
-  lastY = y;
 
   if (!star) return;
   const t = star.target;

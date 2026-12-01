@@ -27,9 +27,15 @@
   </div>
 
   <header class="bar" data-bar>
-    <a class="bar-logo" href="#top" aria-label="Al-Ashram, back to top">
-      <img src="/brand/globe-star.webp" alt="" width="241" height="240" />
-    </a>
+    <div class="bar-start">
+      <a class="bar-logo" href="#top" aria-label="Al-Ashram, back to top">
+        <img src="/brand/globe-star.webp" alt="" width="241" height="240" />
+      </a>
+      <a class="bag bar-home" href="/" data-home hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Home</span>
+      </a>
+    </div>
     <button class="bag" type="button" aria-label="Bag, 0 items" data-bag>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
       <span>Bag</span>
@@ -111,7 +117,7 @@
         <details class="intl" id="intl" data-intl>
           <summary>Shipping outside the US?</summary>
           <p class="intl-lede">Checkout ships to US addresses. Tell us where you are and what you'd like, and we'll email you about shipping.</p>
-          <form class="intl-form" name="international" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-intl-form>
+          <form class="intl-form" name="international" method="POST" data-intl-form>
             <input type="hidden" name="form-name" value="international" />
             <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
             <label><span>Name</span><input name="name" autocomplete="name" required /></label>
