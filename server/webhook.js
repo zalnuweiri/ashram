@@ -1,5 +1,5 @@
 // POST /api/stripe-webhook ← Stripe calls this after each completed payment.
-// If that sale pushes stock past a threshold in STOCK_ALERTS (src/product.js),
+// If that sale pushes stock past one of its product's alert thresholds (src/product.js),
 // it emails you a stock report. Stock itself is enforced at checkout, so this
 // is a heads-up for reordering, not the thing that prevents overselling.
 //
@@ -10,8 +10,8 @@
 //   ALERT_EMAIL             where alerts go. With Resend's default sender this must be
 //                           the email you signed up to Resend with.
 //   ALERT_FROM              optional. Defaults to Resend's test sender until you verify a domain.
-import { PRODUCT, STOCK_ALERTS } from '../src/product.js';
-import { sizeCounts, stockLevels } from './stock-levels.js';
+import { PRODUCTS, skuInfo } from '../src/product.js';
+import { skuCounts, stockLevels } from './stock-levels.js';
 import { onlyMethod, sendEmail, stripeClient, webCrypto } from './util.js';
 
 const ok = () => new Response('ok');
@@ -22,33 +22,48 @@ function crossed(before, after, thresholds) {
   return hit.length ? Math.min(...hit) : null;
 }
 
-/** What to tell you about, given remaining-after-paid-orders before and after this sale. */
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** What to tell you about, given { sku: qty } in this order and stock after it. Thresholds per product. */
 export function stockAlerts(order, levels) {
   const alerts = [];
-  const paidLeft = (size) => levels[size].stock - levels[size].sold;
-  for (const [size, n] of Object.entries(order)) {
-    const after = paidLeft(size);
-    const t = crossed(after + n, after, STOCK_ALERTS.sizeLeft);
-    if (t !== null) alerts.push(after === 0 ? `Size ${size} is sold out.` : `Size ${size} is down to ${after} left.`);
-  }
-  const totalStock = PRODUCT.sizes.reduce((n, s) => n + s.stock, 0);
-  const totalAfter = Object.keys(levels).reduce((n, s) => n + paidLeft(s), 0);
-  const totalBefore = totalAfter + Object.values(order).reduce((a, b) => a + b, 0);
-  const t = crossed(totalBefore, totalAfter, STOCK_ALERTS.totalLeft);
-  if (t !== null) {
-    alerts.unshift(totalAfter === 0
-      ? `Everything is sold out: all ${totalStock} shirts.`
-      : `${totalAfter} shirts left in total (${totalStock - totalAfter} of ${totalStock} sold).`);
+  const paidLeft = (sku) => levels[sku].stock - levels[sku].sold;
+  for (const p of Object.values(PRODUCTS)) {
+    const skus = p.sizes.map((s) => s.sku);
+    const bought = skus.reduce((n, sku) => n + (order[sku] || 0), 0);
+    if (!bought) continue;
+    const word = p.short.toLowerCase();
+    const totalStock = p.sizes.reduce((n, s) => n + s.stock, 0);
+    const totalAfter = skus.reduce((n, sku) => n + paidLeft(sku), 0);
+    if (crossed(totalAfter + bought, totalAfter, p.alerts.totalLeft) !== null) {
+      alerts.push(totalAfter === 0
+        ? `${p.short}s are sold out: all ${plural(totalStock, word)}.`
+        : `${plural(totalAfter, word)} left in total (${totalStock - totalAfter} of ${totalStock} sold).`);
+    }
+    if (p.sizes.length > 1) {
+      for (const sku of skus) {
+        if (!order[sku]) continue;
+        const after = paidLeft(sku);
+        if (crossed(after + order[sku], after, p.alerts.sizeLeft) !== null) {
+          alerts.push(after === 0 ? `${p.short} size ${skuInfo(sku).size} is sold out.` : `${p.short} size ${skuInfo(sku).size} is down to ${after} left.`);
+        }
+      }
+    }
   }
   return alerts;
 }
 
+const label = (sku) => {
+  const { size, product } = skuInfo(sku);
+  return product.sizes.length > 1 ? `${product.short} ${size}` : product.short;
+};
+
 function report(order, levels) {
-  const rows = Object.entries(levels).map(([size, l]) => {
+  const rows = Object.entries(levels).map(([sku, l]) => {
     const pending = l.held ? `, ${l.held} in open checkouts` : '';
-    return `  ${size.padEnd(4)} ${String(l.stock - l.sold).padStart(3)} left of ${l.stock}  (${l.sold} sold${pending})`;
+    return `  ${label(sku).padEnd(8)} ${String(l.stock - l.sold).padStart(3)} left of ${l.stock}  (${l.sold} sold${pending})`;
   });
-  const orderLine = Object.entries(order).map(([s, n]) => `${s}×${n}`).join(', ');
+  const orderLine = Object.entries(order).map(([sku, n]) => `${label(sku)}×${n}`).join(', ');
   return [`This order: ${orderLine}`, '', 'Stock now:', ...rows, '', 'Orders and shipping addresses are in Stripe → Payments.'].join('\n');
 }
 
@@ -75,7 +90,7 @@ export async function webhook(req, env) {
     event.type === 'checkout.session.async_payment_succeeded';
   if (!paid) return ok();
 
-  const order = sizeCounts(event.data.object);
+  const order = skuCounts(event.data.object);
   if (!Object.keys(order).length) return ok(); // not a shop order
 
   try {

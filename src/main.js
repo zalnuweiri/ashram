@@ -6,7 +6,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createStar, starSvg } from './star.js';
-import { PRODUCT } from './product.js';
+import { PRODUCTS } from './product.js';
+import { createShop, money, renderPreorder } from './shop.js';
 import { wireForm } from './forms.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,16 +27,15 @@ const root = document.documentElement;
 root.classList.toggle('reduced', reduced);
 $('[data-year]').textContent = new Date().getFullYear();
 
-// Direct product page: /drop-03 (also /shop, or any link to #shop) opens straight
-// on the tee: no intro, no star, just the product.
-const productOnly = /^\/(drop-03|shop)\/?$/.test(location.pathname) || location.hash === '#shop';
+// Direct product pages: /drop-03 (the tee; also /shop, or any link to #shop) and
+// /drop-04/ (the hat) open straight on the shop: no intro, no star, just the product.
+const productOnly = /^\/(drop-03|drop-04|shop)\/?$/.test(location.pathname) || location.hash === '#shop';
+const startOn = /^\/drop-04/.test(location.pathname) ? 'hat' : 'tee';
 root.classList.toggle('product-only', productOnly);
 if (productOnly) {
-  document.title = `${PRODUCT.drop}: ${PRODUCT.name} · Al-Ashram`;
   $('.bar-logo').setAttribute('href', '/');
   $('.bar-logo').setAttribute('aria-label', 'Al-Ashram home');
   $('[data-home]').hidden = false;
-  if (location.pathname !== '/drop-03') history.replaceState(null, '', '/drop-03' + location.search);
 }
 
 /* ---------------- smooth scroll ---------------- */
@@ -230,192 +230,130 @@ if (star && !reduced) {
   gsap.delayedCall(9, pass);
 }
 
-/* ---------------- product ---------------- */
-const money = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: PRODUCT.currency, maximumFractionDigits: 0 }).format(n);
-$('[data-product-name]').textContent = PRODUCT.name;
-$('[data-product-price]').textContent = money(PRODUCT.price);
-$('[data-add-price]').textContent = money(PRODUCT.price);
-$('[data-product-blurb]').textContent = PRODUCT.blurb;
-$('[data-product-drop]').textContent = PRODUCT.drop;
-if (PRODUCT.preorder) {
-  const { note, event } = PRODUCT.preorder;
-  const box = $('[data-preorder]');
-  const p1 = document.createElement('p');
-  p1.textContent = note;
-  box.append(p1);
-  if (event) {
-    const p2 = document.createElement('p');
-    const a = document.createElement('a');
-    a.href = event.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = event.label;
-    p2.append(event.before, a);
-    box.append(p2);
-  }
-}
-$('[data-product-specs]').innerHTML = PRODUCT.specs.map((s) => `<li>${s}</li>`).join('');
+/* ---------------- the products: tee and hat, one section ---------------- */
+// The bag, stock and checkout live in shop.js. This section shows one product at a
+// time; the switch at the top swaps between them (data from src/product.js).
+let current = PRODUCTS[startOn];
+const store = createShop({
+  from: () => (productOnly ? current.page : '/'),
+  lenis,
+  onStock: () => paintSizes(),
+  scrollTo: (href) => (lenis ? lenis.scrollTo(href, { duration: 1.6, offset: -90 }) : $(href).scrollIntoView()),
+});
+const { left } = store;
 
-let size = null;
-// Live stock per size. Starts from product.js, then /api/stock fills in the real
-// numbers from Stripe. Checkout re-checks on the server, so this is for display.
-const left = Object.fromEntries(PRODUCT.sizes.map((s) => [s.label, s.stock]));
 const LOW = 3;
 const cells = $('[data-sizes]');
 const sizeLabel = $('[data-size-label]');
+const switchBox = $('[data-switch]');
 cells.setAttribute('role', 'radiogroup');
 cells.setAttribute('aria-label', 'Size');
-PRODUCT.sizes.forEach((s) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'cell';
-  b.textContent = s.label;
-  b.setAttribute('role', 'radio');
-  b.setAttribute('aria-checked', 'false');
-  b.dataset.size = s.label;
-  b.addEventListener('click', () => {
-    size = s.label;
-    $$('.cell', cells).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    sizeStatus();
-  });
-  cells.appendChild(b);
-});
+let size = null;
+
+// the switch: one button per product, with a sliding marker under the chosen one
+switchBox.innerHTML = Object.values(PRODUCTS).map((p) =>
+  `<button type="button" data-product="${p.id}" aria-pressed="false"><span>${p.short}</span><small>${money(p.price)}</small></button>`
+).join('') + '<i class="switch-mark" aria-hidden="true"></i>';
+const markSwitch = () => {
+  const on = $(`[data-product="${current.id}"]`, switchBox);
+  $$('[data-product]', switchBox).forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+  switchBox.style.setProperty('--mx', `${on.offsetLeft}px`);
+  switchBox.style.setProperty('--mw', `${on.offsetWidth}px`);
+};
+addEventListener('resize', markSwitch);
+document.fonts?.ready.then(markSwitch);
+
+const labelOf = (sku) => current.sizes.find((s) => s.sku === sku)?.label ?? sku;
+
+function renderProduct() {
+  const p = current;
+  $('[data-product-name]').textContent = p.name;
+  $('[data-product-price]').textContent = money(p.price);
+  $('[data-add-price]').textContent = money(p.price);
+  $('[data-product-shipping]').innerHTML = p.shipping ? `+ ${money(p.shipping)} shipping` : '<strong>Shipping included</strong>';
+  $('[data-product-drop]').textContent = p.drop;
+  $('[data-product-blurb]').textContent = p.blurb;
+  renderPreorder($('[data-preorder]'), p);
+  $('[data-product-specs]').innerHTML = p.specs.map((s) => `<li>${s}</li>`).join('');
+
+  const isTee = p.id === 'tee';
+  $('[data-tee]').hidden = !isTee;
+  $('[data-hat]').hidden = isTee;
+  $('[data-media]').classList.toggle('is-hat', !isTee);
+  $('[data-sides]').classList.toggle('is-off', !isTee);
+
+  // sizes: one-size products come with their only size already picked
+  size = p.sizes.length === 1 ? p.sizes[0].sku : null;
+  cells.classList.toggle('one', p.sizes.length === 1);
+  cells.replaceChildren(...p.sizes.map((s) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cell';
+    b.textContent = s.label;
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(s.sku === size));
+    b.dataset.size = s.sku;
+    b.addEventListener('click', () => {
+      size = s.sku;
+      $$('.cell', cells).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      sizeStatus();
+    });
+    return b;
+  }));
+  markSwitch();
+  paintSizes();
+
+  if (productOnly) {
+    document.title = `${p.drop}: ${p.name} · Al-Ashram`;
+    if (location.pathname !== p.page) history.replaceState(null, '', p.page + location.search + (location.hash === '#intl' ? '#intl' : ''));
+  }
+}
+
 function sizeStatus() {
   sizeLabel.classList.remove('warn');
+  const all = current.sizes;
+  if (all.every((s) => left[s.sku] <= 0)) { sizeLabel.textContent = 'Sold out'; sizeLabel.classList.add('warn'); return; }
   if (size) {
     const n = left[size];
-    sizeLabel.textContent = n <= LOW ? `${size} selected · only ${n} left` : `${size} selected`;
+    const what = all.length === 1 ? labelOf(size) : `${labelOf(size)} selected`;
+    sizeLabel.textContent = n <= LOW ? `${what} · only ${n} left` : what;
     return;
   }
-  const out = PRODUCT.sizes.filter((s) => left[s.label] <= 0).map((s) => s.label);
-  sizeLabel.textContent = out.length === PRODUCT.sizes.length ? 'Sold out' : out.length ? `Pick one · ${out.join(', ')} sold out` : 'Pick one';
+  const out = all.filter((s) => left[s.sku] <= 0).map((s) => s.label);
+  sizeLabel.textContent = out.length ? `Pick one · ${out.join(', ')} sold out` : 'Pick one';
 }
 function paintSizes() {
   $$('.cell', cells).forEach((b) => {
     const out = left[b.dataset.size] <= 0;
     b.disabled = out;
-    if (out) b.setAttribute('aria-label', `${b.dataset.size}, sold out`);
+    if (out) b.setAttribute('aria-label', `${labelOf(b.dataset.size)}, sold out`);
     else b.removeAttribute('aria-label');
     if (out && size === b.dataset.size) { size = null; b.setAttribute('aria-checked', 'false'); }
   });
-  const all = PRODUCT.sizes.every((s) => left[s.label] <= 0);
-  $('[data-add]').disabled = all;
+  const soldOut = current.sizes.every((s) => left[s.sku] <= 0);
+  $('[data-add]').disabled = soldOut;
+  $('[data-add-label]').textContent = soldOut ? 'Sold out' : 'Add to bag';
   sizeStatus();
 }
-paintSizes();
+renderProduct();
 
-const toast = $('[data-toast]');
-let toastT;
-function say(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => toast.classList.remove('show'), Math.max(3400, msg.length * 70));
-}
-/* ---------------- the bag + Stripe Checkout ---------------- */
-// Lines are { size, qty }. Kept in this browser only, so a refresh or a
-// cancelled checkout doesn't lose them. Prices are never trusted from here:
-// the server reprices everything from src/product.js.
-const BAG_KEY = 'al-ashram:bag';
-const store = {
-  read() { try { return JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch { return []; } },
-  write(v) { try { localStorage.setItem(BAG_KEY, JSON.stringify(v)); } catch {} },
-};
-let bag = store.read().filter((l) => l.size in left && Number.isInteger(l.qty) && l.qty > 0);
-const maxQty = (s) => Math.min(10, Math.max(0, left[s]));
-
-const sheet = $('[data-sheet]');
-const linesEl = $('[data-lines]');
-const bagBtn = $('[data-bag]');
-const checkoutBtn = $('[data-checkout]');
-const checkoutErr = $('[data-checkout-error]');
-const count = () => bag.reduce((n, l) => n + l.qty, 0);
-
-function renderBag() {
-  const n = count();
-  $('[data-bag-count]').textContent = n;
-  bagBtn.setAttribute('aria-label', `Bag, ${n} item${n === 1 ? '' : 's'}`);
-  $('[data-empty]').hidden = n > 0;
-  $('[data-foot]').hidden = n === 0;
-  $('[data-subtotal]').textContent = money(n * PRODUCT.price);
-  linesEl.innerHTML = bag.map((l, i) => `
-    <li class="line">
-      <img src="/products/shirt-thumb.jpg" alt="" width="800" height="800" />
-      <div class="line-info">
-        <p class="line-name">${PRODUCT.name}</p>
-        <p class="line-size">Size ${l.size}</p>
-        <div class="qty" role="group" aria-label="Quantity, size ${l.size}">
-          <button type="button" data-qty="${i}" data-d="-1" aria-label="One fewer">−</button>
-          <span aria-live="polite">${l.qty}</span>
-          <button type="button" data-qty="${i}" data-d="1" aria-label="One more"${l.qty >= maxQty(l.size) ? ' disabled' : ''}>+</button>
-        </div>
-      </div>
-      <div class="line-end">
-        <p class="line-price">${money(l.qty * PRODUCT.price)}</p>
-        <button type="button" class="line-remove" data-remove="${i}">Remove</button>
-      </div>
-    </li>`).join('');
-  store.write(bag);
-}
-linesEl.addEventListener('click', (e) => {
-  const q = e.target.closest('[data-qty]');
-  const r = e.target.closest('[data-remove]');
-  if (q) {
-    const l = bag[+q.dataset.qty];
-    l.qty = Math.max(0, Math.min(maxQty(l.size), l.qty + Number(q.dataset.d)));
-    if (!l.qty) bag.splice(+q.dataset.qty, 1);
-  } else if (r) bag.splice(+r.dataset.remove, 1);
-  else return;
-  checkoutErr.textContent = '';
-  renderBag();
+// swapping products: the old one slips out, the new one settles in
+let swapping = null;
+switchBox.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-product]');
+  if (!b || b.dataset.product === current.id) return;
+  current = PRODUCTS[b.dataset.product];
+  markSwitch();
+  if (reduced) return renderProduct();
+  swapping?.kill();
+  const parts = ['[data-media]', '.info > *'];
+  swapping = gsap.timeline()
+    .to(parts, { opacity: 0, y: 12, duration: 0.22, ease: 'power2.in', stagger: 0.015 })
+    .add(renderProduct)
+    .fromTo(parts, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.035 });
 });
-renderBag();
 
-/** Take in live stock: repaint sizes, and trim the bag to what's actually left. */
-function applyStock(next) {
-  for (const k of Object.keys(left)) if (Number.isInteger(next?.[k])) left[k] = next[k];
-  paintSizes();
-  const changes = [];
-  bag = bag.filter((l) => {
-    const cap = maxQty(l.size);
-    if (cap <= 0) { changes.push(`size ${l.size} sold out`); return false; }
-    if (l.qty > cap) { changes.push(`only ${cap} left in size ${l.size}`); l.qty = cap; }
-    return true;
-  });
-  renderBag();
-  return changes;
-}
-let stockReq = null;
-function refreshStock() {
-  stockReq ??= fetch('/api/stock', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      const changes = d?.left ? applyStock(d.left) : [];
-      if (changes.length) say(`Your bag was updated: ${changes.join(', ')}.`);
-    })
-    .catch(() => {})
-    .finally(() => { stockReq = null; });
-  return stockReq;
-}
-refreshStock();
-
-function openBag() {
-  checkoutErr.textContent = '';
-  refreshStock();
-  lenis?.stop();
-  sheet.showModal();
-}
-function closeBag() { sheet.close(); }
-sheet.addEventListener('close', () => { if (!document.body.classList.contains('is-loading')) lenis?.start(); });
-sheet.addEventListener('click', (e) => { if (e.target === sheet) closeBag(); }); // backdrop
-$$('[data-sheet-close]').forEach((el) => el.addEventListener('click', (e) => {
-  closeBag();
-  const href = el.getAttribute('href');
-  if (href === '#shop' || href === '#intl') {
-    e.preventDefault();
-    if (href === '#intl') $('[data-intl]').open = true;
-    lenis ? lenis.scrollTo(href, { duration: 1.6, offset: -90 }) : $(href).scrollIntoView();
-  }
-}));
-bagBtn.addEventListener('click', openBag);
-
+const bagBtn = $('[data-bag]');
 $('[data-add]').addEventListener('click', () => {
   if (!size) {
     sizeLabel.textContent = 'Pick a size first';
@@ -424,66 +362,13 @@ $('[data-add]').addEventListener('click', () => {
     $('.cell:not(:disabled)', cells)?.focus();
     return;
   }
-  const line = bag.find((l) => l.size === size);
-  if ((line?.qty || 0) >= maxQty(size)) {
-    say(left[size] > 0 ? `That's all we have in size ${size}.` : `Size ${size} is sold out.`);
-    return;
-  }
-  if (line) line.qty += 1;
-  else bag.push({ size, qty: 1 });
-  renderBag();
-  if (!reduced) gsap.fromTo(bagBtn, { scale: 1.18 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-  say(`Size ${size} is in your bag.`);
+  if (store.add(size) && !reduced) gsap.fromTo(bagBtn, { scale: 1.18 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
 });
 
-checkoutBtn.addEventListener('click', async () => {
-  if (!bag.length || checkoutBtn.disabled) return;
-  checkoutBtn.disabled = true;
-  checkoutErr.textContent = '';
-  $('[data-checkout-label]').textContent = 'Opening secure checkout…';
-  try {
-    const res = await fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ items: bag, from: productOnly ? '/drop-03' : '/' }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.status === 409 && data.left) applyStock(data.left); // sold out while they were shopping
-    if (!res.ok || !data.url) throw new Error(data.error || 'Checkout could not open. Please try again.');
-    try { sessionStorage.setItem('al-ashram:cs', data.id); } catch {}
-    location.assign(data.url);
-  } catch (e) {
-    checkoutErr.textContent = e.message;
-    checkoutBtn.disabled = false;
-    $('[data-checkout-label]').textContent = 'Checkout';
-  }
-});
-// Coming back from Stripe with the back button: re-enable the button
-addEventListener('pageshow', (e) => {
-  if (e.persisted) { checkoutBtn.disabled = false; $('[data-checkout-label]').textContent = 'Checkout'; }
-});
-
-// Back from Stripe Checkout
-{
-  const params = new URLSearchParams(location.search);
-  const result = params.get('checkout');
-  if (result) {
-    history.replaceState(null, '', location.pathname);
-    if (result === 'success') {
-      bag = [];
-      renderBag();
-      setTimeout(() => say(`Thank you. Your order is in, and a receipt is on its way to your email.${PRODUCT.preorder ? ' It ships from December 27.' : ''}`), 600);
-    } else if (result === 'cancelled') {
-      // give back the shirts that checkout was holding, then show fresh stock
-      let id = null;
-      try { id = sessionStorage.getItem('al-ashram:cs'); } catch {}
-      if (id) fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cancel: id }) })
-        .catch(() => {})
-        .finally(() => refreshStock());
-      setTimeout(() => say('Checkout cancelled. Your bag is still here.'), 600);
-    }
-    try { sessionStorage.removeItem('al-ashram:cs'); } catch {}
-  }
+// Arriving at /drop-03#intl (the bag's "Ask us" link): open the shipping form
+if (location.hash === '#intl') {
+  $('[data-intl]').open = true;
+  requestAnimationFrame(() => $('#intl').scrollIntoView());
 }
 
 /* ---------------- the tee: front / back, drag to turn ---------------- */
@@ -544,5 +429,5 @@ if (!reduced) {
 addEventListener('load', () => ScrollTrigger.refresh());
 motionQuery.addEventListener('change', () => location.reload());
 
-/* ---------------- international shipping requests (Netlify Forms) ---------------- */
+/* ---------------- international shipping requests (emailed via /api/form) ---------------- */
 wireForm($('[data-intl-form]'), $('[data-intl-status]'), "Thanks. We'll email you about shipping.");

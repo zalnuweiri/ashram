@@ -1,11 +1,12 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import { SHARE, shareTags } from './src/share.js';
 
 // Link previews: swap each page's <!-- share:<page> --> marker for its tags from
-// src/share.js. Then write dist/drop-03.html: the same shop page with the tee's
-// own preview, which every host serves at /drop-03.
+// src/share.js. Then write the product pages: the same page again with each product's
+// own preview. dist/drop-03.html is served at /drop-03 (the tee) and
+// dist/drop-04/index.html at /drop-04/ (the hat); src/main.js opens on that product.
 function sharePreviews() {
   const block = (page) => `<!--share-->\n  ${shareTags(SHARE[page])}\n  <!--/share-->`;
   let outDir;
@@ -20,9 +21,14 @@ function sharePreviews() {
     async closeBundle() {
       const home = await readFile(resolve(outDir, 'index.html'), 'utf8').catch(() => null);
       if (!home) return; // dev server, nothing built
-      const product = home.replace(/<!--share-->[\s\S]*?<!--\/share-->/, block('drop03'));
-      if (product === home) throw new Error('index.html is missing its share marker');
-      await writeFile(resolve(outDir, 'drop-03.html'), product);
+      const page = (name) => {
+        const html = home.replace(/<!--share-->[\s\S]*?<!--\/share-->/, block(name));
+        if (html === home) throw new Error('index.html is missing its share marker');
+        return html;
+      };
+      await writeFile(resolve(outDir, 'drop-03.html'), page('drop03'));
+      await mkdir(resolve(outDir, 'drop-04'), { recursive: true });
+      await writeFile(resolve(outDir, 'drop-04', 'index.html'), page('drop04'));
     },
   };
 }
@@ -63,7 +69,5 @@ export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env };
   return {
     plugins: [devApi(env), sharePreviews()],
-    // two pages: the shop (also served at /drop-03) and the Drop 04 hats page
-    build: { rollupOptions: { input: { main: 'index.html', drop04: 'drop-04/index.html' } } },
   };
 });

@@ -1,7 +1,7 @@
 // What each page looks like when its link is shared (Messages, WhatsApp, Instagram,
 // X…). Link previewers don't run JavaScript, so vite.config.js writes these into
 // the HTML at build time. Images are built by source/build-share-images.sh.
-import { PRODUCT } from './product.js';
+import { PRODUCT, PRODUCTS } from './product.js';
 
 // The address the site is served from. Previews need full URLs.
 export const SITE_URL = 'https://alashram-apparel.com';
@@ -21,8 +21,8 @@ export const SHARE = {
   },
   drop04: {
     path: '/drop-04/',
-    title: 'Drop 04: Hats · Al-Ashram',
-    description: 'Al-Ashram hats, coming soon. All proceeds go directly to a family in Gaza.',
+    title: `${PRODUCTS.hat.drop}: ${PRODUCTS.hat.name} · Al-Ashram`,
+    description: `$${PRODUCTS.hat.price}, pre-order. Black cap embroidered in light pink. All proceeds go directly to a family in Gaza.`,
     image: '/share/drop-04.jpg',
   },
 };
