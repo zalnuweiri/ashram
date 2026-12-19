@@ -81,68 +81,107 @@
 
     <!-- The shop: archive ivory, flooded in from the centre of the star -->
     <section class="shop" id="shop" aria-labelledby="product-name">
-      <!-- which product the section shows; src/main.js fills the cards from src/product.js -->
-      <div class="picker">
-        <p class="picker-label" id="picker-label">Choose a product</p>
-        <div class="switch" role="group" aria-labelledby="picker-label" data-switch></div>
-      </div>
+      <div class="shop-grid">
+        <!-- which product the section shows; src/main.js fills the tabs from src/product.js -->
+        <div class="switch" role="group" aria-label="Choose a product" data-switch></div>
 
-      <div class="view">
-        <div class="media" data-media>
-          <div class="tee" data-tee>
-            <div class="tee-inner" data-tee-inner>
-              <img class="tee-face tee-front" src="/products/shirt-front.webp" alt="White oversized tee, front: small black-and-white portrait print on the chest" width="630" height="735" draggable="false" />
-              <img class="tee-face tee-back" src="/products/shirt-back.webp" alt="White oversized tee, back: illustration of a woman in a keffiyeh holding a portrait" width="630" height="735" draggable="false" />
+        <div class="gallery">
+          <div class="niche" data-media>
+            <svg class="niche-arch" viewBox="0 0 500 600" aria-hidden="true">
+              <defs>
+                <pattern id="khatam" width="25" height="25" patternUnits="userSpaceOnUse" x="237.50" y="0">
+                  <rect width="25" height="25" fill="#b89c70" />
+                  <path d="M12.50 0.00L16.16 3.66L21.34 3.66L21.34 8.84L25.00 12.50L21.34 16.16L21.34 21.34L16.16 21.34L12.50 25.00L8.84 21.34L3.66 21.34L3.66 16.16L0.00 12.50L3.66 8.84L3.66 3.66L8.84 3.66Z" fill="#ece2cc" stroke="#7a1816" stroke-opacity=".7" stroke-width=".9" />
+                  <path d="M16.43 14.13L14.13 16.43L10.87 16.43L8.57 14.13L8.57 10.87L10.87 8.57L14.13 8.57L16.43 10.87Z" fill="#9d211f" fill-opacity=".55" />
+                </pattern>
+                <linearGradient id="recess" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#cdbb98" />
+                  <stop offset=".45" stop-color="#ddcfb2" />
+                  <stop offset="1" stop-color="#e5d9c0" />
+                </linearGradient>
+                <linearGradient id="plinth" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#eee5d1" />
+                  <stop offset="1" stop-color="#d8c8a8" />
+                </linearGradient>
+                <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9" /></filter>
+                <clipPath id="recess-clip"><path d="M47.00 600V318A263.00 263.00 0 0 1 250.00 61.94A263.00 263.00 0 0 1 453.00 318V600Z" /></clipPath>
+              </defs>
+              <path d="M0.00 600V318A310.00 310.00 0 0 1 250.00 13.86A310.00 310.00 0 0 1 500.00 318V600Z" fill="#46321a" fill-opacity=".2" filter="url(#soft)" transform="translate(0 16)" />
+              <path d="M0.00 600V318A310.00 310.00 0 0 1 250.00 13.86A310.00 310.00 0 0 1 500.00 318V600Z" fill="url(#khatam)" />
+              <path d="M0.00 600V318A310.00 310.00 0 0 1 250.00 13.86A310.00 310.00 0 0 1 500.00 318V600" fill="none" stroke="#9d211f" stroke-width="1.6" />
+              <path d="M38.00 600V318A272.00 272.00 0 0 1 250.00 52.70A272.00 272.00 0 0 1 462.00 318V600Z" fill="#efe6d2" />
+              <path d="M38.00 600V318A272.00 272.00 0 0 1 250.00 52.70A272.00 272.00 0 0 1 462.00 318V600" fill="none" stroke="#9d211f" stroke-width="1.2" />
+              <path d="M41.00 600V318A269.00 269.00 0 0 1 250.00 55.78A269.00 269.00 0 0 1 459.00 318V600Z" fill="#b9a37d" />
+              <path d="M47.00 600V318A263.00 263.00 0 0 1 250.00 61.94A263.00 263.00 0 0 1 453.00 318V600Z" fill="url(#recess)" />
+              <g clip-path="url(#recess-clip)">
+                <path d="M47.00 600V318A263.00 263.00 0 0 1 250.00 61.94A263.00 263.00 0 0 1 453.00 318V600" fill="none" stroke="#6b5232" stroke-opacity=".38" stroke-width="22" filter="url(#soft)" transform="translate(6 10)" />
+                <rect x="0" y="554" width="500" height="46" fill="url(#plinth)" />
+                <rect x="0" y="554" width="500" height="1.4" fill="#fff" fill-opacity=".7" />
+                <rect x="0" y="555.4" width="500" height="10" fill="#6b5232" fill-opacity=".08" />
+              </g>
+            </svg>
+            <div class="tee" data-tee>
+              <div class="tee-inner" data-tee-inner>
+                <img class="tee-face tee-front" src="/products/shirt-front.webp" alt="White oversized tee, front: small black-and-white portrait print on the chest" width="630" height="735" draggable="false" />
+                <img class="tee-face tee-back" src="/products/shirt-back.webp" alt="White oversized tee, back: illustration of a woman in a keffiyeh holding a portrait" width="630" height="735" draggable="false" />
+              </div>
             </div>
+            <img class="hat-shot" src="/products/hat.webp" alt="Black baseball cap embroidered in light pink: I want 4 u what u want 4 Palestine" width="1200" height="1200" draggable="false" loading="lazy" data-hat hidden />
           </div>
-          <img class="hat-shot" src="/products/hat.webp" alt="Black baseball cap embroidered in light pink: I want 4 u what u want 4 Palestine" width="1200" height="1200" draggable="false" loading="lazy" data-hat hidden />
+          <div class="sides" role="group" aria-label="Show side" data-sides>
+            <button type="button" aria-pressed="true" data-side="front"><img src="/products/shirt-front.webp" alt="" width="630" height="735" /><span>Front</span></button>
+            <button type="button" aria-pressed="false" data-side="back"><img src="/products/shirt-back.webp" alt="" width="630" height="735" /><span>Back</span></button>
+          </div>
         </div>
-        <div class="sides" role="group" aria-label="Show side" data-sides>
-          <button type="button" aria-pressed="true" data-side="front">Front</button>
-          <button type="button" aria-pressed="false" data-side="back">Back</button>
+
+        <div class="info">
+          <h2 class="name" id="product-name" data-product-name></h2>
+          <div class="price-row">
+            <p class="price"><span class="sr-only">Price: </span><span data-product-price></span></p>
+            <p class="incl" data-product-shipping></p>
+            <p class="drop" data-product-drop></p>
+          </div>
+          <p class="blurb" data-product-blurb></p>
+
+          <fieldset class="sizes">
+            <legend>
+              <span>Size</span>
+              <span class="size-status" data-size-label aria-live="polite">Pick one</span>
+            </legend>
+            <div class="cells" data-sizes></div>
+          </fieldset>
+
+          <button class="add" type="button" data-add>
+            <span data-add-label>Add to bag</span>
+            <span data-add-price></span>
+          </button>
+
+          <div class="facts">
+            <div class="preorder" data-preorder></div>
+            <p>Family fundraiser: 100% of proceeds go directly to family in Gaza.</p>
+          </div>
+
+          <details class="fold">
+            <summary>Details</summary>
+            <ul class="specs" data-product-specs></ul>
+          </details>
+          <details class="fold intl" id="intl" data-intl>
+            <summary>Shipping outside the US?</summary>
+            <p class="intl-lede">Checkout ships to US addresses. Tell us where you are and what you'd like, and we'll email you about shipping.</p>
+            <form class="intl-form" name="international" method="POST" data-intl-form>
+              <input type="hidden" name="form-name" value="international" />
+              <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+              <label><span>Name</span><input name="name" autocomplete="name" required /></label>
+              <label><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+              <label><span>Country</span><input name="country" autocomplete="country-name" required /></label>
+              <label><span>What you'd like</span><textarea name="message" rows="3" placeholder="e.g. two tees, sizes M and L, and a hat" required></textarea></label>
+              <button class="intl-send" type="submit">Send</button>
+              <p class="intl-status" role="status" data-intl-status></p>
+            </form>
+          </details>
         </div>
       </div>
-
-      <div class="info">
-        <h2 class="name" id="product-name" data-product-name></h2>
-        <div class="price-row">
-          <p class="price"><span class="sr-only">Price: </span><span data-product-price></span></p>
-          <p class="incl" data-product-shipping></p>
-          <p class="drop" data-product-drop></p>
-        </div>
-        <p class="blurb" data-product-blurb></p>
-        <div class="preorder" data-preorder></div>
-
-        <fieldset class="sizes">
-          <legend>
-            <span>Size</span>
-            <span class="size-status" data-size-label aria-live="polite">Pick one</span>
-          </legend>
-          <div class="cells" data-sizes></div>
-        </fieldset>
-
-        <button class="add" type="button" data-add>
-          <span data-add-label>Add to bag</span>
-          <span data-add-price></span>
-        </button>
-
-        <ul class="specs" data-product-specs></ul>
-
-        <details class="intl" id="intl" data-intl>
-          <summary>Shipping outside the US?</summary>
-          <p class="intl-lede">Checkout ships to US addresses. Tell us where you are and what you'd like, and we'll email you about shipping.</p>
-          <form class="intl-form" name="international" method="POST" data-intl-form>
-            <input type="hidden" name="form-name" value="international" />
-            <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-            <label><span>Name</span><input name="name" autocomplete="name" required /></label>
-            <label><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
-            <label><span>Country</span><input name="country" autocomplete="country-name" required /></label>
-            <label><span>What you'd like</span><textarea name="message" rows="3" placeholder="e.g. two tees, sizes M and L, and a hat" required></textarea></label>
-            <button class="intl-send" type="submit">Send</button>
-            <p class="intl-status" role="status" data-intl-status></p>
-          </form>
-        </details>
-      </div>
+      <div class="keffiyeh" aria-hidden="true"></div>
     </section>
   </main>
 

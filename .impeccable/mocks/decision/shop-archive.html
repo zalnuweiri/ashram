@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Bask; src: url(../../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2); }
+@font-face { font-family: Plex; src: url(../../../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2); font-weight: 100 700; }
+@font-face { font-family: Mono; src: url(../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2); }
+:root { --ox:#9D211F; --carbon:#171714; --ivory:#EFE6D2; --olive:#464F35; --indigo:#26354D; --jaffa:#CB7736; --saffron:#E0A526; --magenta:#B3245E; --green:#2F6B3A; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1440px; height: 900px; overflow: hidden; font-family: Plex; color: var(--carbon); background: var(--olive); }
+/* the archive board: olive buckram with a faint weave */
+body::before { content:''; position: absolute; inset: 0; opacity: .18;
+  background: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 4px); }
+.bar { position: absolute; inset: 0 0 auto; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; z-index: 5; color: var(--ivory); }
+.bar img { width: 46px; } .bar .l { display: flex; gap: 14px; align-items: center; }
+.pill { border: 1.5px solid rgb(239 230 210 / .55); border-radius: 99px; padding: 8px 16px; font-size: 13px; letter-spacing: .06em; }
+.bag { background: var(--ivory); color: var(--carbon); }
+/* the object photograph: grey sweep, scale bar and colour target, as archives shoot objects */
+.shot { position: absolute; left: 70px; top: 104px; width: 760px; height: 740px; background: radial-gradient(520px 440px at 50% 45%, #d9d6cf, #a9a69e); }
+.shot img { position: absolute; left: 90px; top: 40px; width: 580px; filter: drop-shadow(0 24px 22px rgb(0 0 0 / .32)); }
+.target { position: absolute; left: 30px; right: 30px; bottom: 76px; height: 34px; display: flex; border: 2px solid var(--carbon); }
+.target i { flex: 1; }
+.scale { position: absolute; left: 30px; bottom: 34px; width: 300px; height: 14px; border: 2px solid var(--carbon);
+  background: repeating-linear-gradient(90deg, var(--carbon) 0 30px, #f4f1ea 30px 60px); }
+.scale + span { position: absolute; left: 342px; bottom: 32px; font-family: Mono; font-size: 12px; }
+.cap { position: absolute; right: 30px; bottom: 32px; font-family: Mono; font-size: 12px; letter-spacing: .1em; }
+.sides { position: absolute; right: 30px; top: 26px; display: flex; gap: 6px; }
+.sides span { font-family: Mono; font-size: 12px; letter-spacing: .14em; padding: 7px 12px; border: 1.5px solid var(--carbon); }
+.sides .on { background: var(--carbon); color: #f4f1ea; }
+/* the record card, with drawer tabs that switch the object */
+.tabs { position: absolute; left: 880px; top: 112px; display: flex; gap: 6px; }
+.tab { padding: 12px 22px 14px; background: #d8ceb6; border-radius: 10px 10px 0 0; font-family: Mono; font-size: 13px; letter-spacing: .12em; color: rgb(23 23 20 / .7); }
+.tab b { font-family: Bask; font-weight: 400; font-size: 20px; letter-spacing: 0; margin-left: 8px; color: var(--carbon); }
+.tab.on { background: var(--ivory); color: var(--ox); }
+.card { position: absolute; left: 880px; top: 162px; width: 490px; height: 682px; background: var(--ivory); padding: 34px 36px; box-shadow: 0 26px 40px -24px rgb(0 0 0 / .7); }
+.card::after { content:''; position: absolute; left: 50%; bottom: 18px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--olive); }
+.card h1 { font-family: Bask; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -.01em; }
+.price { display: flex; align-items: baseline; gap: 14px; margin-top: 14px; }
+.price span { font-family: Bask; font-size: 30px; } .price b { font-weight: 600; font-size: 15px; }
+dl { margin-top: 22px; border-top: 2px solid var(--carbon); }
+dl div { display: grid; grid-template-columns: 130px 1fr; padding: 9px 0; border-bottom: 1px solid rgb(23 23 20 / .2); font-size: 14.5px; }
+dt { font-family: Mono; font-size: 11.5px; letter-spacing: .14em; color: var(--ox); padding-top: 2px; }
+dd a { color: var(--ox); font-weight: 600; }
+.sz { display: flex; gap: 8px; margin-top: 22px; }
+.sz span { flex: 1; height: 50px; display: grid; place-items: center; border: 2px solid var(--carbon); font-weight: 500; }
+.sz .on { background: var(--carbon); color: var(--ivory); }
+.add { margin-top: 12px; height: 58px; background: var(--ox); color: var(--ivory); display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-family: Bask; font-size: 21px; }
+.stamp { position: absolute; right: 30px; top: 30px; transform: rotate(8deg); border: 2.5px solid var(--ox); color: var(--ox); padding: 6px 10px; font-family: Mono; font-size: 11px; letter-spacing: .16em; text-align: center; line-height: 1.5; }
+</style></head><body>
+<div class="bar"><div class="l"><img src="../../../public/brand/globe-star.webp"><span class="pill">‹ Home</span></div><span class="pill bag">Bag · 1</span></div>
+
+<div class="shot">
+  <div class="sides"><span class="on">FRONT</span><span>BACK</span></div>
+  <img src="../../../public/products/shirt-front.webp">
+  <div class="target"><i style="background:var(--ox)"></i><i style="background:var(--magenta)"></i><i style="background:var(--jaffa)"></i><i style="background:var(--saffron)"></i><i style="background:var(--green)"></i><i style="background:var(--olive)"></i><i style="background:var(--indigo)"></i><i style="background:var(--carbon)"></i><i style="background:#f4f1ea"></i></div>
+  <i class="scale"></i><span>10 cm</span>
+  <span class="cap">DROP 03 · TEE · FRONT</span>
+</div>
+
+<div class="tabs"><span class="tab on">03<b>Tee</b></span><span class="tab">04<b>Hat</b></span></div>
+<div class="card">
+  <span class="stamp">FAMILY<br>FUNDRAISER</span>
+  <h1>Al-Ashram<br>Oversized Tee</h1>
+  <div class="price"><span>$45</span><b>Shipping included</b></div>
+  <dl>
+    <div><dt>GARMENT</dt><dd>Beefy Hanes T-shirt, oversized fit</dd></div>
+    <div><dt>ARTWORK</dt><dd>Archival art by Burhan Karkoutly</dd></div>
+    <div><dt>PRINT</dt><dd>Screen printed locally in NYC. Black ink on white</dd></div>
+    <div><dt>SHIPS</dt><dd>Pre-order, from December 27</dd></div>
+    <div><dt>IN PERSON</dt><dd><a>December 19 NYC fundraiser</a></dd></div>
+    <div><dt>PROCEEDS</dt><dd>100% go directly to family in Gaza</dd></div>
+  </dl>
+  <div class="sz"><span>S</span><span class="on">M</span><span>L</span><span>XL</span><span>2XL</span></div>
+  <div class="add">Add to bag <span>$45</span></div>
+</div>
+</body></html>

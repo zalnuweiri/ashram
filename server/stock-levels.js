@@ -10,7 +10,7 @@
 // Each checkout we create records its skus in metadata (qty_S, qty_HAT, …).
 // The tee's skus are its size labels, so its earliest orders still count; orders
 // from before metadata existed at all are read from the older "items" summary.
-import { SKUS } from '../src/product.js';
+import { NO_LIMIT, SKUS } from '../src/product.js';
 
 export const DROP = 'drop-01'; // marks checkouts made by this shop (kept from the first drop)
 export const HOLD_SECONDS = 31 * 60; // Stripe's minimum checkout lifetime is 30 min
@@ -53,6 +53,6 @@ export async function stockLevels(stripe) {
   }
 
   return Object.fromEntries(
-    SKUS.map(({ sku, stock }) => [sku, { stock, sold: sold[sku], held: held[sku], left: Math.max(0, stock - sold[sku] - held[sku]) }])
+    SKUS.map(({ sku, stock }) => [sku, { stock, sold: sold[sku], held: held[sku], left: stock == null ? NO_LIMIT : Math.max(0, stock - sold[sku] - held[sku]) }])
   );
 }

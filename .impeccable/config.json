@@ -2,7 +2,11 @@
   "buildPath": "code",
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      ".impeccable/mocks/decision/shop-archive.html",
+      ".impeccable/mocks/decision/shop-poster.html",
+      ".impeccable/mocks/decision/shop-crate.html"
+    ],
     "ignoreValues": [
       {
         "rule": "flat-type-hierarchy",

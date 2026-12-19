@@ -5,23 +5,28 @@
 // these: the server counts paid orders (and checkouts in progress) in Stripe and
 // marks a sku sold out by itself. Change a number only when you get more stock,
 // then redeploy. Never rename a sku once it has sold: orders are counted by it.
+// stock: null means no limit (pre-orders): it never sells out and sends no stock alerts.
 //
 // Photos: tee  → public/products/shirt-*.webp + shirt-thumb.jpg (source/build-product-photos.py)
 //         hat  → public/products/hat.webp + hat-thumb.jpg     (source/cut-out-hat.py)
 export const CURRENCY = 'USD';
+/** What an unlimited sku reports as "left": far past any real order. */
+export const NO_LIMIT = 9999;
+/** Most of one sku a single order can hold: 10 for stocked items, no cap for pre-orders. */
+export const maxPerOrder = (sku) => (skuInfo(sku)?.stock == null ? NO_LIMIT : 10);
 
 export const PRODUCTS = {
   tee: {
     id: 'tee',
     drop: 'Drop 03',
-    name: 'Al-Ashram Oversized Tee',
+    name: '“Until Victory” Tee',
     short: 'Tee',
     price: 45,
     page: '/drop-03',
     thumb: '/products/shirt-thumb.jpg',
     cutout: '/products/shirt-front.webp', // transparent, for the shop's product switch
     // Line breaks are kept on the page.
-    blurb: 'Beefy Hanes T-shirt. Archival art by Burhan Karkoutly.\nAll proceeds go directly to a family in Gaza.',
+    blurb: 'Beefy Hanes T-shirt. Archival art by Burhan Karkoutly.',
     // Shown under the description, and on the Stripe checkout line
     preorder: {
       note: 'Pre-order, expected to ship starting December 27',
@@ -55,7 +60,7 @@ export const PRODUCTS = {
     page: '/drop-04/',
     thumb: '/products/hat-thumb.jpg',
     cutout: '/products/hat.webp',
-    blurb: 'Black cap, embroidered in light pink.\nAll proceeds go directly to a family in Gaza.',
+    blurb: 'Black cap, embroidered in light pink.',
     preorder: {
       note: 'Pre-order, expected to ship starting January 2',
       checkoutNote: 'Pre-order, ships from Jan 2',
@@ -69,9 +74,9 @@ export const PRODUCTS = {
     // Shipping is NOT included for hats: an order with any hats pays this once,
     // whatever else is in it. Tee-only orders ship free.
     shipping: 10,
-    sizes: [{ label: 'One size', sku: 'HAT', stock: 3 }],
+    sizes: [{ label: 'One size', sku: 'HAT', stock: null }], // pre-order: no limit
     specs: ['Embroidered front', 'One size'],
-    alerts: { totalLeft: [1, 0], sizeLeft: [] },
+    alerts: { totalLeft: [], sizeLeft: [] },
   },
 };
 

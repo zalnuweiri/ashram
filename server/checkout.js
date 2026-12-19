@@ -17,11 +17,10 @@
 //   STRIPE_SHIPPING_RATES    optional. Comma-separated Shipping Rate ids (shr_…) made in the
 //                            Stripe Dashboard. Without it: tee-only orders show "Shipping included" at $0,
 //                            and orders with hats pay the hat's flat fee (src/product.js).
-import { CURRENCY, shippingFor, skuInfo } from '../src/product.js';
+import { CURRENCY, maxPerOrder, shippingFor, skuInfo } from '../src/product.js';
 import { DROP, HOLD_SECONDS, skuMetadata, stockLevels } from './stock-levels.js';
 import { json, list, onlyMethod, stripeClient } from './util.js';
 
-const MAX_PER_SKU = 10;
 const MAX_TOTAL = 20;
 const PAGES = ['/', '/drop-03', '/drop-04/']; // where shoppers can be sent back to
 
@@ -34,10 +33,12 @@ export function cleanItems(raw) {
     const qty = Number(item?.qty);
     if (!skuInfo(id)) throw new Error('Something in your bag is no longer available.');
     if (!Number.isInteger(qty) || qty < 1) throw new Error('Check the quantities in your bag.');
-    merged.set(id, Math.min(MAX_PER_SKU, (merged.get(id) || 0) + qty));
+    merged.set(id, Math.min(maxPerOrder(id), (merged.get(id) || 0) + qty));
   }
   const lines = [...merged].map(([sku, qty]) => ({ sku, qty }));
-  if (lines.reduce((n, l) => n + l.qty, 0) > MAX_TOTAL) throw new Error(`Up to ${MAX_TOTAL} items per order.`);
+  // pre-order items (no stock limit) don't count toward the cap
+  const stocked = lines.filter((l) => skuInfo(l.sku).stock != null);
+  if (stocked.reduce((n, l) => n + l.qty, 0) > MAX_TOTAL) throw new Error(`Up to ${MAX_TOTAL} tees per order.`);
   return lines;
 }
 

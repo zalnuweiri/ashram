@@ -250,11 +250,14 @@ cells.setAttribute('role', 'radiogroup');
 cells.setAttribute('aria-label', 'Size');
 let size = null;
 
+// the eight-point khatam star (two squares, one turned 45°): the shop's mark for what's chosen
+const STAR = 'M12.00 0.00 L15.51 3.51 L20.49 3.51 L20.49 8.49 L24.00 12.00 L20.49 15.51 L20.49 20.49 L15.51 20.49 L12.00 24.00 L8.49 20.49 L3.51 20.49 L3.51 15.51 L0.00 12.00 L3.51 8.49 L3.51 3.51 L8.49 3.51Z';
 // the switch: one big card per product, so it's obvious there's more than the tee
 switchBox.innerHTML = Object.values(PRODUCTS).map((p) => `
   <button type="button" class="pick" data-product="${p.id}" aria-pressed="false">
-    <img src="${p.cutout}" alt="" width="96" height="96" loading="lazy" />
-    <span class="pick-text"><small>${p.drop}</small><b>${p.short}</b><em>${money(p.price)}</em></span>
+    <span class="pick-img"><img src="${p.cutout}" alt="" width="96" height="96" /></span>
+    <span class="pick-text"><b>${p.short}</b><em>${money(p.price)}</em></span>
+    <svg class="pick-star" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" /><path d="M12 6.6L13.6 10.4L17.4 12L13.6 13.6L12 17.4L10.4 13.6L6.6 12L10.4 10.4Z" fill="#efe6d2" /></svg>
   </button>`).join('');
 const markSwitch = () => {
   $$('[data-product]', switchBox).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.product === current.id)));
@@ -330,6 +333,14 @@ function paintSizes() {
   const soldOut = current.sizes.every((s) => left[s.sku] <= 0);
   $('[data-add]').disabled = soldOut;
   $('[data-add-label]').textContent = soldOut ? 'Sold out' : 'Add to bag';
+  // the tabs say it too, so nobody has to open the hat to learn it's gone
+  Object.values(PRODUCTS).forEach((p) => {
+    const em = switchBox.querySelector(`[data-product="${p.id}"] em`);
+    if (!em) return;
+    const gone = p.sizes.every((s) => left[s.sku] <= 0);
+    em.textContent = gone ? 'Sold out' : money(p.price);
+    em.classList.toggle('out', gone);
+  });
   sizeStatus();
 }
 renderProduct();
@@ -417,10 +428,10 @@ tee.addEventListener('pointercancel', endDrag);
 /* ---------------- the shop settles in ---------------- */
 if (!reduced) {
   gsap.set('.info > *', { opacity: 0, y: 22 });
-  gsap.set(['.view', '.picker'], { opacity: 0, y: 30 });
+  gsap.set(['.gallery', '.switch'], { opacity: 0, y: 30 });
   gsap.timeline({ scrollTrigger: { trigger: '#shop', start: 'top 40%', once: true } })
-    .to('.picker', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0)
-    .to('.view', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 0.08)
+    .to('.gallery', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 0)
+    .to('.switch', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.08)
     .to('.info > *', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 0.15);
 }
 

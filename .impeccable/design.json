@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T23:13:30Z",
+  "title": "Design System: Al-Ashram",
+  "extensions": {
+    "colorMeta": {
+      "oxblood": {
+        "role": "primary",
+        "displayName": "Oxblood",
+        "canonical": "#9d211f",
+        "tonalRamp": [
+          "#2b1313",
+          "#521f1e",
+          "#822826",
+          "#bb2c2a",
+          "#d55552",
+          "#da8c8b",
+          "#e5bebd",
+          "#f3e7e7"
+        ]
+      },
+      "oxblood-deep": {
+        "role": "primary",
+        "displayName": "Deep Oxblood",
+        "canonical": "#7a1816",
+        "tonalRamp": [
+          "#2b1312",
+          "#531e1d",
+          "#842725",
+          "#be2a27",
+          "#d85350",
+          "#dc8b89",
+          "#e6bdbc",
+          "#f4e7e7"
+        ]
+      },
+      "ember": {
+        "role": "primary",
+        "displayName": "Ember (carbon field only)",
+        "canonical": "#c42e28",
+        "tonalRamp": [
+          "#2a1413",
+          "#52201e",
+          "#812a27",
+          "#ba312b",
+          "#d45853",
+          "#da8e8b",
+          "#e5bfbd",
+          "#f3e7e7"
+        ]
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon",
+        "canonical": "#171714",
+        "tonalRamp": [
+          "#20201d",
+          "#3b3b35",
+          "#59594f",
+          "#7a7a6b",
+          "#9b9b8d",
+          "#b7b7ae",
+          "#d3d3cf",
+          "#eeeeec"
+        ]
+      },
+      "carbon-soft": {
+        "role": "neutral",
+        "displayName": "Soft Carbon",
+        "canonical": "#4b463c",
+        "tonalRamp": [
+          "#211f1d",
+          "#3c3a34",
+          "#5c574d",
+          "#7f7767",
+          "#9f9889",
+          "#b9b5ac",
+          "#d4d2ce",
+          "#eeedec"
+        ]
+      },
+      "archive-ivory": {
+        "role": "neutral",
+        "displayName": "Archive Ivory",
+        "canonical": "#efe6d2",
+        "tonalRamp": [
+          "#272216",
+          "#4b3f26",
+          "#756034",
+          "#a6863f",
+          "#c2a665",
+          "#cfbd96",
+          "#dfd6c3",
+          "#f2efe9"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "#e4d9c1",
+        "tonalRamp": [
+          "#262118",
+          "#473e29",
+          "#6f5e39",
+          "#9d8348",
+          "#baa26d",
+          "#cabb9b",
+          "#ddd5c5",
+          "#f1efe9"
+        ]
+      },
+      "khatam-ochre": {
+        "role": "neutral",
+        "displayName": "Khatam Ochre (niche only)",
+        "canonical": "#b89c70",
+        "tonalRamp": [
+          "#252019",
+          "#453b2b",
+          "#6b593d",
+          "#977b4e",
+          "#b59b73",
+          "#c7b79e",
+          "#dbd3c7",
+          "#f0eeea"
+        ]
+      },
+      "recess-tan": {
+        "role": "neutral",
+        "displayName": "Recess Tan (niche only)",
+        "canonical": "#cdbb98",
+        "tonalRamp": [
+          "#252118",
+          "#463c2b",
+          "#6c5c3c",
+          "#987f4d",
+          "#b69f72",
+          "#c7b99e",
+          "#dbd4c7",
+          "#f0eeea"
+        ]
+      },
+      "muted-stone": {
+        "role": "neutral",
+        "displayName": "Muted Stone",
+        "canonical": "#a39b8b",
+        "tonalRamp": [
+          "#211f1d",
+          "#3d3a34",
+          "#5c574c",
+          "#7f7766",
+          "#9f9889",
+          "#b9b5ac",
+          "#d5d2ce",
+          "#eeeeec"
+        ]
+      },
+      "faint-stone": {
+        "role": "neutral",
+        "displayName": "Faint Stone",
+        "canonical": "#6c665b",
+        "tonalRamp": [
+          "#201f1d",
+          "#3b3935",
+          "#5a564e",
+          "#7c7569",
+          "#9c968c",
+          "#b8b4ad",
+          "#d4d2cf",
+          "#eeedec"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(23 23 20 / .16)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Product name",
+        "purpose": "Product name in the info column."
+      },
+      "headline": {
+        "displayName": "Price",
+        "purpose": "Price and bag sheet title."
+      },
+      "title": {
+        "displayName": "Serif label",
+        "purpose": "Primary button label, tab names, subtotal."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Blurb, facts, specs; sentence case."
+      },
+      "label": {
+        "displayName": "Control",
+        "purpose": "Size chips, legends, fold summaries, side buttons; sentence case, no tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chosen-lift",
+        "value": "0 12px 26px -18px rgb(60 45 30 / .55)",
+        "purpose": "Selected product tab."
+      },
+      {
+        "name": "action-glow",
+        "value": "0 14px 26px -16px rgb(122 24 22 / .8)",
+        "purpose": "Oxblood action at rest."
+      },
+      {
+        "name": "action-glow-hover",
+        "value": "0 18px 30px -16px rgb(122 24 22 / .9)",
+        "purpose": "Oxblood action on hover."
+      },
+      {
+        "name": "garment-drop",
+        "value": "drop-shadow(0 18px 16px rgb(70 50 25 / .3))",
+        "purpose": "Product cut-outs in the niche (filter)."
+      },
+      {
+        "name": "sheet",
+        "value": "-30px 0 60px -20px rgb(0 0 0 / .45)",
+        "purpose": "Bag sheet edge."
+      },
+      {
+        "name": "toast",
+        "value": "0 18px 40px -10px rgb(0 0 0 / .5)",
+        "purpose": "Toast."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Default for state transitions (.25-.55s)."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(.65, 0, .35, 1)",
+        "purpose": "Looping cues on the front page."
+      },
+      {
+        "name": "product-swap",
+        "value": "fade/rise 16px, .6s power3.out, .035s stagger",
+        "purpose": "Switching product tabs; skipped under reduced motion."
+      },
+      {
+        "name": "sheet-in",
+        "value": "translateX(100%) to 0, .55s ease",
+        "purpose": "Bag sheet entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "520px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Add to bag",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one oxblood action per view; serif label left, price right.",
+      "html": "<button class=\"ds-add\"><span>Add to bag</span><span>$45</span></button>",
+      "css": ".ds-add{display:flex;justify-content:space-between;align-items:center;width:320px;height:58px;padding:0 22px;border:0;border-radius:12px;background:#9d211f;color:#fff;font-family:'Libre Baskerville', Georgia, serif;font-size:18px;box-shadow:0 14px 26px -16px rgb(122 24 22/.8);cursor:pointer;transition:background-color .3s cubic-bezier(.16,1,.3,1),transform .3s,box-shadow .3s}.ds-add:hover{background:#7a1816;box-shadow:0 18px 30px -16px rgb(122 24 22/.9)}.ds-add:active{transform:translateY(1px) scale(.995)}.ds-add:focus-visible{outline:2.5px solid #171714;outline-offset:3px}"
+    },
+    {
+      "name": "Add to bag, sold out",
+      "kind": "button",
+      "refersTo": "button-primary-sold-out",
+      "description": "Outlined muted button reading Sold out.",
+      "html": "<button class=\"ds-add-out\" disabled><span>Sold out</span><span>$30</span></button>",
+      "css": ".ds-add-out{display:flex;justify-content:space-between;align-items:center;width:320px;height:58px;padding:0 22px;border:0;border-radius:12px;background:transparent;color:#4b463c;box-shadow:inset 0 0 0 1.5px rgb(23 23 20/.16);font-family:'Libre Baskerville', Georgia, serif;font-size:18px;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Carbon fill, ivory serif label; international Send.",
+      "html": "<button class=\"ds-send\">Send</button>",
+      "css": ".ds-send{height:46px;padding:0 24px;border:0;border-radius:12px;background:#171714;color:#efe6d2;font-family:'Libre Baskerville', Georgia, serif;font-size:16px;cursor:pointer}.ds-send:hover{background:#9d211f}.ds-send:focus-visible{outline:2.5px solid #9d211f;outline-offset:3px}"
+    },
+    {
+      "name": "Size chips",
+      "kind": "chip",
+      "refersTo": "size-chip",
+      "description": "Five-up size cells: default, selected, sold out.",
+      "html": "<div class=\"ds-cells\"><button class=\"ds-cell\">S</button><button class=\"ds-cell\" aria-checked=\"true\">M</button><button class=\"ds-cell\">L</button><button class=\"ds-cell\" disabled>XL</button><button class=\"ds-cell\">2XL</button></div>",
+      "css": ".ds-cells{display:grid;grid-template-columns:repeat(5,56px);gap:8px}.ds-cell{height:50px;border:1.5px solid rgb(23 23 20/.3);border-radius:12px;background:rgb(255 255 255/.3);font-family:'IBM Plex Sans', system-ui, sans-serif;font-size:15.5px;font-weight:500;color:#171714;cursor:pointer}.ds-cell:hover:not(:disabled){border-color:#171714}.ds-cell[aria-checked=true]{background:#171714;border-color:#171714;color:#efe6d2}.ds-cell:focus-visible{outline:2.5px solid #9d211f;outline-offset:2px}.ds-cell:disabled{cursor:not-allowed;background:transparent;color:#4b463c;border-style:dashed;border-color:rgb(23 23 20/.28);text-decoration:line-through;text-decoration-color:rgb(157 33 31/.75);text-decoration-thickness:1.5px}"
+    },
+    {
+      "name": "Product tab",
+      "kind": "custom",
+      "refersTo": "product-tab-selected",
+      "description": "Chosen product tab marked by the khatam star.",
+      "html": "<button class=\"ds-pick\" aria-pressed=\"true\"><span class=\"ds-pick-img\"></span><span class=\"ds-pick-text\"><b>Tee</b><em>$45</em></span><span class=\"ds-pick-star\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 0L15.51 3.51L20.49 3.51L20.49 8.49L24 12L20.49 15.51L20.49 20.49L15.51 20.49L12 24L8.49 20.49L3.51 20.49L3.51 15.51L0 12L3.51 8.49L3.51 3.51L8.49 3.51Z\" fill=\"#9d211f\"/><path d=\"M12 6.6L13.6 10.4L17.4 12L13.6 13.6L12 17.4L10.4 13.6L6.6 12L10.4 10.4Z\" fill=\"#efe6d2\"/></svg></span></button>",
+      "css": ".ds-pick{position:relative;display:flex;align-items:center;gap:12px;width:220px;padding:8px 14px 8px 8px;border:1.5px solid rgb(23 23 20/.16);border-radius:14px;background:rgb(255 255 255/.28);color:#171714;text-align:left;cursor:pointer}.ds-pick[aria-pressed=true]{border-color:#171714;background:rgb(255 255 255/.62);box-shadow:0 12px 26px -18px rgb(60 45 30/.55)}.ds-pick:hover{border-color:rgb(23 23 20/.5)}.ds-pick:focus-visible{outline:2.5px solid #9d211f;outline-offset:3px}.ds-pick-img{width:60px;height:60px;border-radius:10px;background:#e4d9c1}.ds-pick-text{display:grid;gap:5px}.ds-pick b{font-family:'Libre Baskerville', Georgia, serif;font-weight:400;font-size:20px;line-height:1}.ds-pick em{font-style:normal;font-family:'IBM Plex Sans', system-ui, sans-serif;font-size:14px;color:#4b463c}.ds-pick-star{position:absolute;top:9px;right:9px;width:18px;height:18px}"
+    },
+    {
+      "name": "Starred facts",
+      "kind": "custom",
+      "description": "Key buying facts bulleted with the 15px khatam star.",
+      "html": "<div class=\"ds-facts\"><p><i><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 0L15.51 3.51L20.49 3.51L20.49 8.49L24 12L20.49 15.51L20.49 20.49L15.51 20.49L12 24L8.49 20.49L3.51 20.49L3.51 15.51L0 12L3.51 8.49L3.51 3.51L8.49 3.51Z\" fill=\"#9d211f\"/><path d=\"M12 6.6L13.6 10.4L17.4 12L13.6 13.6L12 17.4L10.4 13.6L6.6 12L10.4 10.4Z\" fill=\"#efe6d2\"/></svg></i>Pre-order: ships from Dec 27.</p><p><i><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 0L15.51 3.51L20.49 3.51L20.49 8.49L24 12L20.49 15.51L20.49 20.49L15.51 20.49L12 24L8.49 20.49L3.51 20.49L3.51 15.51L0 12L3.51 8.49L3.51 3.51L8.49 3.51Z\" fill=\"#9d211f\"/><path d=\"M12 6.6L13.6 10.4L17.4 12L13.6 13.6L12 17.4L10.4 13.6L6.6 12L10.4 10.4Z\" fill=\"#efe6d2\"/></svg></i>Family fundraiser: 100% of proceeds go directly to family in Gaza.</p></div>",
+      "css": ".ds-facts{display:grid;gap:10px;max-width:380px;font-family:'IBM Plex Sans', system-ui, sans-serif;font-size:15px;line-height:1.5;color:#4b463c}.ds-facts p{position:relative;margin:0;padding-left:26px}.ds-facts i{position:absolute;left:0;top:.22em;width:15px;height:15px}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "International request form field.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-label{display:grid;gap:4px;width:300px;font-family:'IBM Plex Sans', system-ui, sans-serif;font-size:13px;font-weight:600;color:#171714}.ds-input{padding:11px 13px;border:1.5px solid rgb(23 23 20/.35);border-radius:10px;background:rgb(255 255 255/.5);color:#171714;font:inherit;font-weight:400;font-size:15px;caret-color:#9d211f}.ds-input::placeholder{color:#6c665b}.ds-input:focus-visible{outline:2px solid #9d211f;outline-offset:1px}"
+    },
+    {
+      "name": "Pointed-arch niche",
+      "kind": "custom",
+      "description": "Simplified: khatam inlay band, oxblood arch lines, recess and plinth. Full drawing lives in index.html.",
+      "html": "<svg class=\"ds-niche\" viewBox=\"0 0 500 600\"><defs><pattern id=\"dk\" width=\"25\" height=\"25\" patternUnits=\"userSpaceOnUse\" x=\"237.5\"><rect width=\"25\" height=\"25\" fill=\"#b89c70\"/><path d=\"M12.5 0L16.16 3.66L21.34 3.66L21.34 8.84L25 12.5L21.34 16.16L21.34 21.34L16.16 21.34L12.5 25L8.84 21.34L3.66 21.34L3.66 16.16L0 12.5L3.66 8.84L3.66 3.66L8.84 3.66Z\" fill=\"#ece2cc\" stroke=\"#7a1816\" stroke-opacity=\".7\" stroke-width=\".9\"/></pattern><linearGradient id=\"dr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#cdbb98\"/><stop offset=\".45\" stop-color=\"#ddcfb2\"/><stop offset=\"1\" stop-color=\"#e5d9c0\"/></linearGradient></defs><path d=\"M0 600V318A310 310 0 0 1 250 13.86A310 310 0 0 1 500 318V600Z\" fill=\"url(#dk)\" stroke=\"#9d211f\" stroke-width=\"1.6\"/><path d=\"M38 600V318A272 272 0 0 1 250 52.7A272 272 0 0 1 462 318V600Z\" fill=\"#efe6d2\" stroke=\"#9d211f\" stroke-width=\"1.2\"/><path d=\"M41 600V318A269 269 0 0 1 250 55.78A269 269 0 0 1 459 318V600Z\" fill=\"#b9a37d\"/><path d=\"M47 600V318A263 263 0 0 1 250 61.94A263 263 0 0 1 453 318V600Z\" fill=\"url(#dr)\"/><rect x=\"47\" y=\"554\" width=\"406\" height=\"46\" fill=\"#e4d6b9\"/><rect x=\"47\" y=\"554\" width=\"406\" height=\"1.4\" fill=\"#fff\" fill-opacity=\".7\"/></svg>",
+      "css": ".ds-niche{width:250px;height:300px;display:block}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Niche and the Star",
+    "overview": "A quiet, exact product page on a lime-washed ivory wall. The product and the buy path lead; Palestinian and Arab craft appears only where a store would normally spend an accent: the pointed-arch niche the garment stands in, the eight-point khatam star that marks what is chosen, and the keffiyeh band that closes the shop. Everything else is category-standard commerce at full craft: clear tabs, a legible price row, honest size chips, one red action.\n\nThe front page (dark carbon field, WebGL tatreez star, archival photograph dive) is an approved, separate register and is not governed by these shop rules beyond the shared palette, type families and header. Density is calm: generous gutters, a two-column grid on desktop, a single 560px column on phones.\n\nConfirmed rejections: themed costume layouts over the whole page (poster wall, archive record card, Jaffa crate label all read as costume), the flat generic PDP, bold uppercase tracked Plex buttons, X stitches, mercury or dripping effects.",
+    "keyCharacteristics": [
+      "Archive-ivory wall texture (fractal-noise lime-wash over brush drag) as the shop and bag-sheet ground.",
+      "Three Arab accents, and only three: arch niche, khatam star, keffiyeh band.",
+      "Oxblood reserved for the one action, the star, focus rings and links.",
+      "Libre Baskerville for names, prices and button labels; IBM Plex Sans sentence case for everything else.",
+      "12px radii, 1.5px hairlines, soft long offset shadows that read as light, never as graphic outlines."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Action Rule",
+        "body": "Oxblood fill belongs to exactly one button per view: Add to bag in the shop, Checkout in the bag sheet. Every other button is carbon, outlined or ghost; a red hover on the secondary Send button is the only exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thread Palette Rule",
+        "body": "Star and tatreez colours on the front page are documented southern-Palestine thread colours; never reduce them to red/white or red/black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks Money Rule",
+        "body": "Names, prices and button labels are set in Libre Baskerville at weight 400; never bold the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Shop controls are sentence case Plex with no letter-spacing. No uppercase tracked button text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Shadows on ivory are tinted brown or oxblood, never neutral black, and always blurred wider than their offset.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the Arab accents to the niche, the khatam star and the keffiyeh band; add new ones only where a store would spend an accent.",
+      "Do keep exactly one oxblood-filled action per view (Add to bag, Checkout).",
+      "Do set names, prices and button labels in Libre Baskerville 400; controls and body in Plex Sans sentence case.",
+      "Do use 12px radii and 1.5px hairline borders on controls.",
+      "Do show sold-out states three ways: dashed struck-through chip, outlined muted button, tab price reading \"Sold out\".",
+      "Do tint shadows warm and spread them negative so they read as light."
+    ],
+    "donts": [
+      "Don't theme the whole page as a costume (poster wall, archive record card, Jaffa crate label).",
+      "Don't use bold uppercase letter-spaced IBM Plex Sans on buttons or controls.",
+      "Don't add Arabic lettering until the owner confirms spelling with a native speaker.",
+      "Don't use X stitches, mercury or dripping effects.",
+      "Don't reduce star or tatreez colours to red/white or red/black.",
+      "Don't use the niche materials (khatam ochre, recess tan) outside the niche."
+    ]
+  }
+}

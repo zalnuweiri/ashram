@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Bask; src: url(../../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2); }
+@font-face { font-family: Bask; font-style: italic; src: url(../../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-italic.woff2); }
+@font-face { font-family: Plex; src: url(../../../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2); font-weight: 100 700; }
+@font-face { font-family: Mono; src: url(../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2); }
+:root { --ox:#9D211F; --carbon:#171714; --ivory:#EFE6D2; --olive:#464F35; --indigo:#26354D; --jaffa:#CB7736; --saffron:#E0A526; --magenta:#B3245E; --green:#2F6B3A; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1440px; height: 900px; overflow: hidden; font-family: Plex; color: var(--carbon); background: var(--jaffa); }
+.bar { position: absolute; inset: 0 0 auto; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; z-index: 5; }
+.bar img { width: 46px; } .bar .l { display: flex; gap: 14px; align-items: center; }
+.pill { border: 1.5px solid rgb(23 23 20 / .55); border-radius: 99px; padding: 8px 16px; font-size: 13px; letter-spacing: .06em; }
+.bag { background: var(--carbon); color: var(--ivory); }
+/* the crate label: lithographed, framed, the piece in its vignette */
+.label { position: absolute; left: 90px; top: 100px; width: 820px; height: 760px; background: var(--indigo); color: var(--ivory);
+  box-shadow: 0 28px 50px -24px rgb(0 0 0 / .6); }
+.label::before { content:''; position: absolute; inset: 16px; border: 3px solid var(--saffron); }
+.label::after { content:''; position: absolute; inset: 26px; border: 1.5px solid rgb(224 165 38 / .6); }
+.corner { position: absolute; width: 64px; height: 64px; background:
+  conic-gradient(from 45deg, var(--ox) 0 25%, var(--saffron) 0 50%, var(--ox) 0 75%, var(--saffron) 0); z-index: 2; }
+.vig { position: absolute; left: 50%; top: 150px; width: 540px; height: 470px; margin-left: -270px; border-radius: 50%; overflow: hidden;
+  background: repeating-conic-gradient(from 0deg at 50% 100%, var(--jaffa) 0 5deg, var(--saffron) 5deg 10deg); border: 6px solid var(--ivory); outline: 3px solid var(--ox); outline-offset: 5px; }
+.vig img { position: absolute; left: 50%; top: 24px; width: 420px; margin-left: -210px; filter: drop-shadow(0 18px 18px rgb(0 0 0 / .4)); }
+.word { position: absolute; left: 50%; top: 50px; width: 360px; margin-left: -180px; z-index: 2; }
+.ribbon { position: absolute; left: 70px; right: 70px; top: 572px; height: 70px; background: var(--ox); z-index: 3; display: grid; place-items: center;
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+.ribbon h1 { font-family: Bask; font-weight: 400; font-size: 34px; letter-spacing: .01em; }
+.foot { position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 36px; font-family: Mono; font-size: 14px; letter-spacing: .2em; color: var(--saffron); z-index: 2; }
+/* the printer's margin: the order is written where the proofer writes */
+.side { position: absolute; left: 960px; top: 112px; width: 400px; }
+.k { font-family: Mono; font-size: 12px; letter-spacing: .2em; }
+.price { font-family: Bask; font-size: 64px; line-height: 1; margin-top: 10px; }
+.ship { font-size: 16px; margin-top: 8px; } .ship b { font-weight: 600; }
+.note { margin-top: 22px; padding: 16px 18px; background: rgb(239 230 210 / .9); font-size: 15px; line-height: 1.5; }
+.note a { color: var(--ox); font-weight: 600; }
+.sz { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 24px; }
+.sz span { height: 52px; display: grid; place-items: center; border: 2px solid var(--carbon); font-weight: 500; }
+.sz .on { background: var(--carbon); color: var(--ivory); }
+.add { margin-top: 12px; height: 60px; background: var(--carbon); color: var(--ivory); display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-family: Bask; font-size: 22px; }
+/* the next label on the sheet: the hat, half in view, tap to bring it up */
+.next { position: absolute; left: 960px; top: 640px; width: 400px; height: 200px; background: var(--ox); color: var(--ivory); display: flex; align-items: center; gap: 18px; padding: 0 22px;
+  box-shadow: 0 20px 34px -20px rgb(0 0 0 / .6); }
+.next::before { content:''; position: absolute; inset: 9px; border: 2px solid var(--saffron); }
+.next .o { width: 140px; height: 140px; flex: none; border-radius: 50%; background: var(--indigo); display: grid; place-items: center; border: 4px solid var(--ivory); }
+.next img { width: 124px; }
+.next b { display: block; font-family: Bask; font-weight: 400; font-size: 22px; line-height: 1.15; }
+.next span { font-size: 13px; }
+.next em { font-style: normal; font-family: Mono; font-size: 11px; letter-spacing: .2em; color: var(--saffron); display: block; margin-bottom: 6px; }
+.reg { position: absolute; width: 26px; height: 26px; border: 1.5px solid var(--carbon); border-radius: 50%; }
+.reg::before, .reg::after { content:''; position: absolute; background: var(--carbon); }
+.reg::before { left: 50%; top: -8px; bottom: -8px; width: 1.5px; } .reg::after { top: 50%; left: -8px; right: -8px; height: 1.5px; }
+.bars { position: absolute; left: 90px; bottom: 14px; display: flex; gap: 4px; } .bars i { width: 26px; height: 12px; }
+</style></head><body>
+<div class="bar"><div class="l"><img src="../../../public/brand/globe-star.webp"><span class="pill">‹ Home</span></div><span class="pill bag">Bag · 1</span></div>
+<i class="reg" style="left:52px;top:470px"></i><i class="reg" style="left:922px;top:470px"></i>
+<div class="bars"><i style="background:var(--ox)"></i><i style="background:var(--indigo)"></i><i style="background:var(--saffron)"></i><i style="background:var(--green)"></i><i style="background:var(--magenta)"></i><i style="background:var(--carbon)"></i><i style="background:var(--ivory)"></i></div>
+
+<div class="label">
+  <i class="corner" style="left:0;top:0"></i><i class="corner" style="right:0;top:0"></i><i class="corner" style="left:0;bottom:0"></i><i class="corner" style="right:0;bottom:0"></i>
+  <img class="word" src="../../../public/brand/wordmark-ivory.svg">
+  <div class="vig"><img src="../../../public/products/shirt-front.webp"></div>
+  <div class="ribbon"><h1>Al-Ashram Oversized Tee</h1></div>
+  <div class="foot"><span>DROP 03</span><span>★</span><span>SCREEN PRINTED IN NYC</span><span>★</span><span>S — 2XL</span></div>
+</div>
+
+<div class="side">
+  <p class="k">DROP 03 · THE TEE</p>
+  <p class="price">$45</p>
+  <p class="ship"><b>Shipping included.</b> Beefy Hanes tee, art by Burhan Karkoutly.</p>
+  <p class="note">Pre-order, ships from December 27. In person at the <a>December 19 NYC fundraiser</a>. 100% of proceeds go directly to family in Gaza.</p>
+  <div class="sz"><span>S</span><span class="on">M</span><span>L</span><span>XL</span><span>2XL</span></div>
+  <div class="add">Add to bag <span>$45</span></div>
+</div>
+<div class="next"><span class="o"><img src="../../../public/products/hat.webp"></span><span><em>NEXT LABEL · DROP 04</em><b>I want 4 u what u want 4 Palestine Hat</b><span>$30 + $10 shipping · 3 made</span></span></div>
+</body></html>

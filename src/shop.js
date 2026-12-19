@@ -5,11 +5,10 @@
 // Bag lines are { sku, qty }, kept in this browser only so a refresh or a
 // cancelled checkout doesn't lose them. Prices are never trusted from here: the
 // server reprices everything from src/product.js.
-import { CURRENCY, SKUS, shippingFor, skuInfo } from './product.js';
+import { CURRENCY, NO_LIMIT, SKUS, maxPerOrder, shippingFor, skuInfo } from './product.js';
 
 const BAG_KEY = 'al-ashram:bag';
 const CS_KEY = 'al-ashram:cs';
-const MAX_PER_SKU = 10;
 
 export const money = (n) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: CURRENCY, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
@@ -76,8 +75,8 @@ export function createShop({ from, lenis = null, onStock = () => {}, scrollTo = 
   document.body.insertAdjacentHTML('beforeend', SHEET_HTML(intlHref));
 
   // live stock per sku: starts from product.js, then /api/stock fills in Stripe's numbers
-  const left = Object.fromEntries(SKUS.map((s) => [s.sku, s.stock]));
-  const maxQty = (sku) => Math.min(MAX_PER_SKU, Math.max(0, left[sku] ?? 0));
+  const left = Object.fromEntries(SKUS.map((s) => [s.sku, s.stock ?? NO_LIMIT]));
+  const maxQty = (sku) => Math.min(maxPerOrder(sku), Math.max(0, left[sku] ?? 0));
 
   const store = {
     read() { try { return JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch { return []; } },

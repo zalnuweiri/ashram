@@ -31,7 +31,7 @@ export function stockAlerts(order, levels) {
   for (const p of Object.values(PRODUCTS)) {
     const skus = p.sizes.map((s) => s.sku);
     const bought = skus.reduce((n, sku) => n + (order[sku] || 0), 0);
-    if (!bought) continue;
+    if (!bought || p.sizes.some((s) => s.stock == null)) continue; // unlimited (pre-order): nothing to warn about
     const word = p.short.toLowerCase();
     const totalStock = p.sizes.reduce((n, s) => n + s.stock, 0);
     const totalAfter = skus.reduce((n, sku) => n + paidLeft(sku), 0);
@@ -61,6 +61,7 @@ const label = (sku) => {
 function report(order, levels) {
   const rows = Object.entries(levels).map(([sku, l]) => {
     const pending = l.held ? `, ${l.held} in open checkouts` : '';
+    if (l.stock == null) return `  ${label(sku).padEnd(8)} ${l.sold} sold, no limit (pre-order${pending})`;
     return `  ${label(sku).padEnd(8)} ${String(l.stock - l.sold).padStart(3)} left of ${l.stock}  (${l.sold} sold${pending})`;
   });
   const orderLine = Object.entries(order).map(([sku, n]) => `${label(sku)}×${n}`).join(', ');

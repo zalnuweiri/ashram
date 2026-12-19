@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Bask; src: url(../../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2); }
+@font-face { font-family: Bask; font-style: italic; src: url(../../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-italic.woff2); }
+@font-face { font-family: Plex; src: url(../../../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2); font-weight: 100 700; }
+@font-face { font-family: Mono; src: url(../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2); }
+:root { --ox:#9D211F; --carbon:#171714; --ivory:#EFE6D2; --olive:#464F35; --indigo:#26354D; --jaffa:#CB7736; --saffron:#E0A526; --magenta:#B3245E; --green:#2F6B3A; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1440px; height: 900px; overflow: hidden; font-family: Plex; color: var(--ivory);
+  background: #1d1c18 radial-gradient(1200px 700px at 30% 20%, #2a2822, #171714); }
+.bar { position: absolute; inset: 0 0 auto; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; z-index: 5; }
+.bar img { width: 46px; } .bar .l { display: flex; gap: 14px; align-items: center; }
+.pill { border: 1.5px solid rgb(239 230 210 / .5); border-radius: 99px; padding: 8px 16px; font-size: 13px; letter-spacing: .06em; }
+.bag { background: var(--ivory); color: var(--carbon); }
+/* the drop, pasted up as posters */
+.poster { position: absolute; left: 96px; top: 96px; width: 700px; height: 780px; background: var(--indigo);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7); overflow: hidden; }
+.poster::before { content:''; position: absolute; inset: 14px; border: 2px solid rgb(239 230 210 / .55); pointer-events: none; z-index: 3; }
+.stitch { position: absolute; left: 0; right: 0; height: 14px; z-index: 2;
+  background: repeating-linear-gradient(90deg, var(--ox) 0 14px, var(--saffron) 14px 28px, var(--green) 28px 42px, var(--magenta) 42px 56px); }
+.stitch.t { top: 0 } .stitch.b { bottom: 0 }
+.sun { position: absolute; left: 50%; top: 250px; width: 470px; height: 470px; margin-left: -235px; border-radius: 50%; background: var(--ox); }
+.rays { position: absolute; left: 50%; top: 485px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; opacity: .22;
+  background: repeating-conic-gradient(var(--jaffa) 0 4deg, transparent 4deg 12deg); border-radius: 50%; }
+.word { position: absolute; left: 50%; top: 42px; transform: translateX(-50%); width: 420px; z-index: 2; }
+.kick { position: absolute; left: 40px; top: 210px; font-family: Mono; font-size: 13px; letter-spacing: .22em; color: var(--saffron); z-index: 2; }
+.kick.r { left: auto; right: 40px; }
+.tee { position: absolute; left: 50%; top: 220px; width: 500px; margin-left: -250px; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .5)); z-index: 2; }
+.band { position: absolute; left: 0; right: 0; bottom: 14px; height: 210px; background: var(--jaffa); color: var(--carbon); padding: 26px 40px; z-index: 2; }
+.band h1 { font-family: Bask; font-weight: 400; font-size: 46px; letter-spacing: -.01em; line-height: 1; }
+.band .row { display: flex; align-items: center; gap: 18px; margin-top: 12px; font-size: 15px; }
+.band .price { font-family: Bask; font-size: 30px; }
+.band b { font-weight: 600; }
+.buy { display: flex; gap: 10px; margin-top: 18px; }
+.size { width: 60px; height: 52px; display: grid; place-items: center; border: 2px solid var(--carbon); font-size: 16px; font-weight: 500; }
+.size.on { background: var(--carbon); color: var(--ivory); }
+.add { flex: 1; height: 52px; background: var(--carbon); color: var(--ivory); display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  font-family: Bask; font-size: 20px; }
+/* the other piece of the drop: a smaller poster beside it */
+.small { position: absolute; left: 860px; top: 120px; width: 330px; height: 450px; background: var(--jaffa); transform: rotate(2.2deg);
+  box-shadow: 0 24px 40px -18px rgb(0 0 0 / .8); overflow: hidden; }
+.small::before { content:''; position: absolute; inset: 10px; border: 2px solid rgb(23 23 20 / .45); }
+.small .disc { position: absolute; left: 50%; top: 70px; width: 200px; height: 200px; margin-left: -100px; border-radius: 50%; background: var(--indigo); }
+.small img { position: absolute; left: 50%; top: 66px; width: 214px; margin-left: -107px; filter: drop-shadow(0 14px 16px rgb(0 0 0 / .45)); }
+.small .k { position: absolute; left: 26px; top: 30px; font-family: Mono; font-size: 12px; letter-spacing: .22em; color: var(--carbon); }
+.small .n { position: absolute; left: 26px; right: 26px; bottom: 26px; color: var(--carbon); }
+.small .n b { display: block; font-family: Bask; font-weight: 400; font-size: 24px; line-height: 1.1; margin-bottom: 6px; }
+.small .n span { font-size: 14px; }
+.small .go { position: absolute; right: 22px; top: 22px; background: var(--carbon); color: var(--ivory); border-radius: 99px; padding: 7px 14px; font-size: 12px; letter-spacing: .06em; }
+/* the handbill: the facts, pasted under it */
+.bill { position: absolute; left: 880px; top: 610px; width: 420px; background: var(--ivory); color: var(--carbon); padding: 24px 26px; transform: rotate(-1.2deg);
+  box-shadow: 0 18px 30px -16px rgb(0 0 0 / .8); }
+.bill p { font-size: 15px; line-height: 1.5; }
+.bill .h { font-family: Bask; font-size: 22px; margin-bottom: 8px; }
+.bill a { color: var(--ox); font-weight: 600; }
+.bill .f { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed rgb(23 23 20 / .35); font-family: Mono; font-size: 12px; letter-spacing: .08em; color: var(--ox); }
+.tape { position: absolute; width: 90px; height: 26px; background: rgb(239 230 210 / .55); }
+</style></head><body>
+<div class="bar"><div class="l"><img src="../../../public/brand/globe-star.webp"><span class="pill">‹ Home</span></div><span class="pill bag">Bag · 1</span></div>
+
+<div class="poster">
+  <i class="stitch t"></i>
+  <div class="rays"></div><div class="sun"></div>
+  <img class="word" src="../../../public/brand/wordmark-ivory.svg">
+  <span class="kick">DROP 03</span><span class="kick r">S — 2XL</span>
+  <img class="tee" src="../../../public/products/shirt-front.webp">
+  <div class="band">
+    <h1>Al-Ashram Oversized Tee</h1>
+    <div class="row"><span class="price">$45</span><b>Shipping included</b><span>· Art by Burhan Karkoutly</span></div>
+    <div class="buy"><span class="size">S</span><span class="size on">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span>
+      <span class="add">Add to bag <span>$45</span></span></div>
+  </div>
+  <i class="stitch b"></i>
+</div>
+
+<div class="small">
+  <span class="k">DROP 04</span><span class="go">See the hat →</span>
+  <div class="disc"></div><img src="../../../public/products/hat.webp">
+  <div class="n"><b>I want 4 u what u want 4 Palestine Hat</b><span>$30 + $10 shipping · 3 made</span></div>
+</div>
+<i class="tape" style="left:990px;top:106px;transform:rotate(-4deg)"></i>
+
+<div class="bill">
+  <p class="h">Pre-order. Ships from December 27.</p>
+  <p>Or pick yours up in person at the <a>December 19 NYC fundraiser</a>.</p>
+  <p class="f">FAMILY FUNDRAISER · 100% OF PROCEEDS GO DIRECTLY TO FAMILY IN GAZA</p>
+</div>
+</body></html>
