@@ -145,9 +145,13 @@ export async function checkout(req, env) {
         : [{ shipping_rate_data: shipFee
             ? { type: 'fixed_amount', display_name: 'Shipping', fixed_amount: { amount: Math.round(shipFee * 100), currency } }
             : { type: 'fixed_amount', display_name: 'Shipping included', fixed_amount: { amount: 0, currency } } }],
+      // Save every buyer as a Stripe Customer (name, email, address), so orders show who
+      // bought in the Dashboard's Payments and Customers lists, not only on each payment.
+      customer_creation: 'always',
       metadata: { drop: DROP, items: summary, ...skuMetadata(lines) },
       expires_at: Math.floor(Date.now() / 1000) + HOLD_SECONDS,
-      payment_intent_data: { metadata: { items: summary } },
+      // the Payments list's Description column then reads e.g. "Tee L×1, Hat×1"
+      payment_intent_data: { description: summary, metadata: { items: summary } },
       success_url: `${origin}${back}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${back}?checkout=cancelled`,
     });

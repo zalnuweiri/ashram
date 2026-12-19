@@ -81,10 +81,13 @@
 
     <!-- The shop: archive ivory, flooded in from the centre of the star -->
     <section class="shop" id="shop" aria-labelledby="product-name">
-      <div class="view">
-        <!-- which product the section shows; src/main.js fills the buttons from src/product.js -->
-        <div class="switch" role="group" aria-label="Product" data-switch></div>
+      <!-- which product the section shows; src/main.js fills the cards from src/product.js -->
+      <div class="picker">
+        <p class="picker-label" id="picker-label">Choose a product</p>
+        <div class="switch" role="group" aria-labelledby="picker-label" data-switch></div>
+      </div>
 
+      <div class="view">
         <div class="media" data-media>
           <div class="tee" data-tee>
             <div class="tee-inner" data-tee-inner>

@@ -235,26 +235,41 @@ main { position: relative; z-index: 1; }
 }
 
 .view { justify-self: center; display: flex; flex-direction: column; align-items: center; width: min(100%, calc(min(68svh, 760px) * .857)); }
-/* Tee / Hat: which product the section shows */
-.switch {
-  position: relative; display: inline-flex; margin-bottom: clamp(14px, 2.4vh, 26px); padding: 4px;
-  border: 1.5px solid rgb(23 23 20 / .22); border-radius: 999px;
+/* Tee / Hat: which product the section shows. Big cards across the top of the shop. */
+.picker {
+  grid-column: 1 / -1; justify-self: center; width: min(100%, 700px);
+  margin-bottom: clamp(24px, 4.5vh, 52px); text-align: center;
 }
-.switch button {
-  position: relative; z-index: 1; display: inline-flex; align-items: baseline; gap: 9px;
-  padding: 10px 22px; border: 0; border-radius: 999px; background: none; cursor: pointer;
-  color: var(--ink-2); transition: color .35s var(--ease);
+.picker-label {
+  margin: 0 0 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--red);
 }
-.switch span { font-family: var(--serif); font-size: 17px; line-height: 1; }
-.switch small { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; opacity: .7; }
-.switch button:hover { color: var(--ink); }
-.switch button[aria-pressed='true'] { color: var(--lime); }
-.switch button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.switch-mark {
-  position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--mw, 0); border-radius: 999px;
-  background: var(--ink); transform: translateX(var(--mx, 0));
-  transition: transform .5s var(--ease), width .5s var(--ease);
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pick {
+  position: relative; display: flex; align-items: center; gap: 14px; min-width: 0;
+  padding: 10px 18px 10px 10px; border: 2px solid rgb(23 23 20 / .2); border-radius: 18px;
+  background: rgb(255 255 255 / .35); color: var(--ink); cursor: pointer; text-align: left;
+  transition: border-color .3s var(--ease), background-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
+.pick img {
+  flex: none; width: 84px; height: 84px; object-fit: contain; border-radius: 12px; padding: 4px;
+  background: var(--lime); transition: transform .5s var(--ease);
+}
+.pick-text { display: grid; gap: 4px; min-width: 0; }
+.pick small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .65; }
+.pick b { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1; }
+.pick em { font-style: normal; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; opacity: .8; }
+.pick::after { /* the "you're here" tick */
+  content: ''; position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid currentColor; opacity: .35; transition: background-color .3s, opacity .3s;
+}
+.pick:hover { border-color: var(--ink); transform: translateY(-2px); }
+.pick:hover img { transform: scale(1.06) rotate(-3deg); }
+.pick[aria-pressed='true'] {
+  border-color: var(--ink); background: var(--ink); color: var(--lime);
+  box-shadow: 0 18px 34px -20px rgb(23 23 20 / .7);
+}
+.pick[aria-pressed='true']::after { background: var(--ember); border-color: var(--ember); opacity: 1; }
+.pick:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .media { position: relative; width: 100%; aspect-ratio: 6 / 7; }
 .media.is-hat { aspect-ratio: 1; }
 .hat-shot {
@@ -506,6 +521,11 @@ main { position: relative; z-index: 1; }
   .callout span { font-size: 16px; }
   .callout small { display: none; }
   .shop { grid-template-columns: minmax(0, 1fr); row-gap: 36px; align-items: start; padding-top: 96px; }
+  .picker { margin-bottom: 0; }
+  .switch { gap: 10px; }
+  .pick { gap: 10px; padding: 8px 12px 8px 8px; border-radius: 16px; }
+  .pick img { width: 56px; height: 56px; }
+  .pick b { font-size: 21px; }
   .view { width: min(100%, 520px); }
   .info { justify-self: center; width: 100%; max-width: 520px; }
 }

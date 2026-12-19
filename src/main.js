@@ -250,18 +250,15 @@ cells.setAttribute('role', 'radiogroup');
 cells.setAttribute('aria-label', 'Size');
 let size = null;
 
-// the switch: one button per product, with a sliding marker under the chosen one
-switchBox.innerHTML = Object.values(PRODUCTS).map((p) =>
-  `<button type="button" data-product="${p.id}" aria-pressed="false"><span>${p.short}</span><small>${money(p.price)}</small></button>`
-).join('') + '<i class="switch-mark" aria-hidden="true"></i>';
+// the switch: one big card per product, so it's obvious there's more than the tee
+switchBox.innerHTML = Object.values(PRODUCTS).map((p) => `
+  <button type="button" class="pick" data-product="${p.id}" aria-pressed="false">
+    <img src="${p.cutout}" alt="" width="96" height="96" loading="lazy" />
+    <span class="pick-text"><small>${p.drop}</small><b>${p.short}</b><em>${money(p.price)}</em></span>
+  </button>`).join('');
 const markSwitch = () => {
-  const on = $(`[data-product="${current.id}"]`, switchBox);
-  $$('[data-product]', switchBox).forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
-  switchBox.style.setProperty('--mx', `${on.offsetLeft}px`);
-  switchBox.style.setProperty('--mw', `${on.offsetWidth}px`);
+  $$('[data-product]', switchBox).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.product === current.id)));
 };
-addEventListener('resize', markSwitch);
-document.fonts?.ready.then(markSwitch);
 
 const labelOf = (sku) => current.sizes.find((s) => s.sku === sku)?.label ?? sku;
 
@@ -420,9 +417,10 @@ tee.addEventListener('pointercancel', endDrag);
 /* ---------------- the shop settles in ---------------- */
 if (!reduced) {
   gsap.set('.info > *', { opacity: 0, y: 22 });
-  gsap.set('.view', { opacity: 0, y: 30 });
+  gsap.set(['.view', '.picker'], { opacity: 0, y: 30 });
   gsap.timeline({ scrollTrigger: { trigger: '#shop', start: 'top 40%', once: true } })
-    .to('.view', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 0)
+    .to('.picker', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0)
+    .to('.view', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 0.08)
     .to('.info > *', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 0.15);
 }
 

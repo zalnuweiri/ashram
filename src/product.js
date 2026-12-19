@@ -19,6 +19,7 @@ export const PRODUCTS = {
     price: 45,
     page: '/drop-03',
     thumb: '/products/shirt-thumb.jpg',
+    cutout: '/products/shirt-front.webp', // transparent, for the shop's product switch
     // Line breaks are kept on the page.
     blurb: 'Beefy Hanes T-shirt. Archival art by Burhan Karkoutly.\nAll proceeds go directly to a family in Gaza.',
     // Shown under the description, and on the Stripe checkout line
@@ -53,6 +54,7 @@ export const PRODUCTS = {
     price: 30,
     page: '/drop-04/',
     thumb: '/products/hat-thumb.jpg',
+    cutout: '/products/hat.webp',
     blurb: 'Black cap, embroidered in light pink.\nAll proceeds go directly to a family in Gaza.',
     preorder: {
       note: 'Pre-order, expected to ship starting January 2',
